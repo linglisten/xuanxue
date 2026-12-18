@@ -1,0 +1,3628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赛博问签 · 玄学符号遇上心理学和哲学</title>
+<meta name="description" content="一个把玄学意象、心理学与哲学放在一起的抽签小站。静心默念，随机抽签，仅供自我对话与觉察。">
+<meta name="theme-color" content="#F3ECDA">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23A33A2C'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23FBF3E2' font-family='serif'%3E%E9%97%AE%3C/text%3E%3C/svg%3E">
+<style>
+  /* ============ 1. 设计变量 ============ */
+  :root {
+    --paper: #F3ECDA;            /* 宣纸底 */
+    --paper-card: #FBF7EC;       /* 签卡底 */
+    --paper-deep: #EFE6D0;       /* 引文底 */
+    --ink: #26221C;              /* 墨 */
+    --ink-soft: #5B5448;         /* 淡墨 */
+    --muted: #7E7260;            /* 注释（对比度 ≥ 4.5:1） */
+    --cinnabar: #A33A2C;         /* 朱砂 */
+    --cinnabar-deep: #7E2A20;    /* 深朱 */
+    --gold: #B08A4B;             /* 鎏金（装饰） */
+    --gold-deep: #86642C;        /* 深金（文字） */
+    --teal: #4E6E6A;             /* 石青 */
+    --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+    --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  /* ============ 2. 基础与宣纸肌理 ============ */
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    position: relative;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--serif);
+    color: var(--ink);
+    overflow-x: hidden;
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(1100px 720px at 12% 6%, rgba(203, 178, 128, .40), transparent 62%),
+      radial-gradient(920px 640px at 90% 94%, rgba(190, 164, 116, .36), transparent 60%),
+      radial-gradient(760px 520px at 80% 10%, rgba(255, 252, 242, .70), transparent 65%),
+      radial-gradient(620px 460px at 8% 86%, rgba(255, 250, 236, .55), transparent 66%),
+      linear-gradient(166deg, #F8F3E5 0%, #F1E9D5 50%, #F6F0E1 100%);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 纸纤维 + 噪点层（固定覆盖） */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(122, 96, 52, .028) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(122, 96, 52, .02) 0 1px, transparent 1px 6px),
+      var(--noise);
+    background-size: auto, auto, 240px 240px;
+    opacity: .5;
+    mix-blend-mode: multiply;
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 24px 28px;
+  }
+
+  body > footer {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 18px 24px 30px;
+    text-align: left;
+    font-size: 12.5px;
+    line-height: 1.9;
+    letter-spacing: .02em;
+    color: var(--ink-soft);
+  }
+  .site-footer {
+    margin-top: 10px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(176, 138, 75, .30);
+  }
+  .footer-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .24em;
+    color: var(--gold-deep);
+  }
+  .footer-title::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+  .footer-text { margin: 0; }
+  .site-footer strong { font-weight: 600; color: var(--ink-soft); }
+
+  /* ============ 3. 视图动画 ============ */
+  .view { animation: fadeUp .35s ease both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ============ 4. 输入页 ============ */
+  #view-input {
+    max-width: 460px;
+    margin: 0 auto;
+    text-align: center;
+    outline: none;
+  }
+
+  .hero { text-align: center; }
+
+  .star-map {
+    display: block;
+    width: min(220px, 64%);
+    height: auto;
+    margin: 0 auto 12px;
+    opacity: .85;
+    animation: twinkle 4.2s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: .6; } to { opacity: .95; } }
+
+  .seal {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 14px;
+    font-size: 19px;
+    line-height: 1;
+    color: #FFF8EC;
+    background: linear-gradient(145deg, #B2443A, #8E2C21);
+    border-radius: 4px;
+    transform: rotate(-4deg);
+    box-shadow: inset 0 0 0 1.5px rgba(255, 246, 228, .35), 0 4px 10px rgba(126, 42, 32, .3);
+    overflow: hidden;
+  }
+  .seal::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--noise);
+    background-size: 110px 110px;
+    opacity: .55;
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  .title {
+    margin: 0;
+    font-size: clamp(34px, 9vw, 44px);
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-indent: .16em;
+    text-shadow: 0 1px 0 rgba(255, 253, 245, .7);
+  }
+
+  .subtitle {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: var(--gold-deep);
+    letter-spacing: .26em;
+    text-indent: .26em;
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: min(230px, 68%);
+    margin: 16px auto 0;
+  }
+  .ornament span {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(176, 138, 75, .65));
+  }
+  .ornament span:last-child { background: linear-gradient(270deg, transparent, rgba(176, 138, 75, .65)); }
+  .ornament i {
+    flex: 0 0 auto;
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--gold);
+    transform: rotate(45deg);
+  }
+
+  .lead {
+    margin: 22px 0 18px;
+    font-size: 15.5px;
+    line-height: 1.95;
+    letter-spacing: .04em;
+    color: var(--ink);
+  }
+
+  .lead-sub {
+    display: block;
+    margin-top: 6px;
+    font-size: 13.5px;
+    line-height: 1.9;
+    letter-spacing: .02em;
+    color: var(--muted);
+  }
+
+  /* ============ 5. 罗盘 + 签筒 + 飞签 ============ */
+  .oracle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(340px, 84vw);
+    aspect-ratio: 1 / 1;
+    margin: 2px auto 6px;
+  }
+
+  .compass {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: .9;
+    pointer-events: none;
+    animation: spin 160s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .shaker {
+    position: relative;
+    z-index: 1;
+    width: 54%;
+    height: auto;
+    transform-origin: 50% 86%;
+    will-change: transform;
+  }
+
+  /* 签筒背后的暖光（摇签时绽放） */
+  .oracle::before {
+    content: "";
+    position: absolute;
+    inset: 4%;
+    z-index: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle,
+      rgba(255, 226, 166, .80) 0%,
+      rgba(255, 236, 194, .40) 38%,
+      rgba(255, 244, 218, 0) 68%);
+    opacity: 0;
+    transform: scale(.7);
+  }
+  /* 摇签态：签筒晃动 1.5 秒，光晕、星图、罗盘微动 */
+  body.is-shaking .oracle::before { animation: halo 1.5s ease both; }
+  body.is-shaking .compass { filter: drop-shadow(0 0 7px rgba(214, 172, 96, .55)); }
+  body.is-shaking .star-map { animation: starShake 1.5s ease-in-out both; }
+  @keyframes starShake {
+    0%, 100% { opacity: .85; transform: scale(1); }
+    38%      { opacity: 1; transform: scale(1.06); filter: drop-shadow(0 0 6px rgba(226, 185, 112, .7)); }
+    70%      { opacity: .92; transform: scale(.99); }
+  }
+  body.is-breathing .oracle::before { animation: breathHalo 3s ease-in-out 1 both; }
+  @keyframes breathHalo {
+    0%   { opacity: 0; transform: scale(.78); }
+    45%  { opacity: .82; transform: scale(1.05); }
+    100% { opacity: .28; transform: scale(.93); }
+  }
+  @keyframes halo {
+    0%   { opacity: 0; transform: scale(.6); }
+    30%  { opacity: 1; transform: scale(.96); }
+    62%  { opacity: .85; transform: scale(1.1); }
+    100% { opacity: 0; transform: scale(1.28); }
+  }
+
+  .veil {
+    position: fixed;
+    inset: 0;
+    z-index: 0;              /* 铺在纸面上、内容之下，不洗白文字与飞签 */
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at 50% 54%,
+      rgba(255, 247, 226, .95) 0%,
+      rgba(250, 236, 206, .55) 22%,
+      rgba(246, 238, 218, 0) 58%);
+  }
+
+  /* 摇签态 */
+  body.is-shaking .shaker { animation: shake .5s ease-in-out 3 both; }
+  @keyframes shake {
+    0%, 100% { transform: rotate(0) translateY(0); }
+    15% { transform: rotate(-7deg) translateY(-3px); }
+    35% { transform: rotate(6deg) translateY(1px); }
+    55% { transform: rotate(-5deg) translateY(-2px); }
+    75% { transform: rotate(4deg) translateY(0); }
+  }
+
+  body.is-shaking .veil { animation: veilPulse 1.5s ease both; }
+  @keyframes veilPulse {
+    0%   { opacity: 0; }
+    22%  { opacity: .7; }
+    52%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* ============ 5b. 三签浮现 · 凭直觉选一根 ============ */
+  .choose-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 4.4vh, 34px);
+    padding: 28px 16px calc(28px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    text-align: center;
+    background: radial-gradient(ellipse 74% 60% at 50% 48%,
+      rgba(253, 248, 235, .99) 0%,
+      rgba(247, 240, 223, .985) 48%,
+      rgba(241, 231, 207, .97) 100%);
+    opacity: 0;
+    transition: opacity .4s ease;
+  }
+  .choose-layer.is-open { opacity: 1; }
+  .choose-layer.is-leaving { opacity: 0; transition: opacity .42s ease; }
+
+  /* 选中后从签条背后透出的暖光 */
+  .choose-layer::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 0;
+    width: min(540px, 130vw);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle,
+      rgba(255, 230, 170, .9) 0%,
+      rgba(252, 219, 152, .40) 40%,
+      rgba(252, 219, 152, 0) 70%);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.6);
+    transition: opacity .5s ease, transform .8s ease;
+  }
+  .choose-layer.is-revealing::after { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+  .choose-prompt {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0;
+    font-size: clamp(16px, 4.4vw, 19px);
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-indent: .14em;
+    color: var(--ink);
+    text-shadow: 0 1px 0 rgba(255, 253, 245, .8);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .choose-layer.is-open .choose-prompt { opacity: 1; transform: none; transition-delay: .42s; }
+  .choose-layer.is-revealing .choose-prompt,
+  .choose-layer.is-revealing .choose-hint { opacity: 0; transition-delay: 0s; }
+  .choose-prompt::before,
+  .choose-prompt::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    opacity: .85;
+  }
+
+  .slips {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(12px, 4.4vw, 26px);
+    perspective: 1100px;
+  }
+
+  .slip {
+    --rot: 0deg;
+    --rest-y: 0px;
+    --from-x: 0px;
+    --pick-x: 0px;
+    --pick-y: 0px;
+    position: relative;
+    flex: 0 0 auto;
+    width: clamp(60px, 16.5vw, 78px);
+    height: clamp(190px, 52vw, 238px);
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    transform: translateY(var(--rest-y)) rotate(var(--rot));
+    transition: transform .34s cubic-bezier(.22, .72, .28, 1), opacity .32s ease, filter .32s ease;
+    will-change: transform;
+  }
+  .slip:nth-child(1) { --rot: -11deg; --rest-y: 14px; --from-x: clamp(58px, 16vw, 86px); }
+  .slip:nth-child(2) { --rot: 0deg;   --rest-y: -8px; --from-x: 0px; }
+  .slip:nth-child(3) { --rot: 11deg;  --rest-y: 14px; --from-x: calc(clamp(58px, 16vw, 86px) * -1); }
+  .slip:focus-visible { outline: none; }
+
+  .slip__inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform .7s cubic-bezier(.3, .7, .2, 1);
+    will-change: transform;
+  }
+  .slip.is-flipped .slip__inner { transform: rotateY(180deg); }
+
+  .slip__face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px 10px 4px 4px;
+    overflow: hidden;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transition: box-shadow .3s ease, filter .3s ease;
+  }
+
+  /* 背面朝上：深木底 + 暗金木纹 + 星宿暗纹 + 阴刻“签” */
+  .slip__back {
+    background:
+      linear-gradient(90deg, rgba(255, 228, 176, .10) 0%, rgba(255, 228, 176, 0) 22%, rgba(0, 0, 0, .16) 82%, rgba(0, 0, 0, .30) 100%),
+      repeating-linear-gradient(90deg, rgba(255, 226, 174, .05) 0 1px, transparent 1px 5px),
+      linear-gradient(180deg, #5E4327 0%, #4A331D 44%, #33220F 100%);
+    border: 1px solid rgba(217, 175, 102, .72);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 228, 176, .22),
+      inset 0 0 0 4px rgba(38, 24, 10, .28),
+      0 8px 18px -6px rgba(58, 34, 12, .55),
+      0 0 0 1px rgba(60, 38, 16, .5);
+  }
+  .slip__back::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(226, 185, 112, .26);
+    border-radius: 7px 7px 2px 2px;
+    pointer-events: none;
+  }
+  .slip__stars {
+    width: 68%;
+    height: auto;
+    margin-top: 4px;
+    opacity: .82;
+  }
+  .slip__char {
+    margin: 4px 0 6px;
+    font-size: clamp(22px, 6vw, 30px);
+    font-weight: 600;
+    line-height: 1.2;
+    color: #DDB478;
+    text-shadow: 0 -1px 0 rgba(38, 22, 8, .75), 0 1px 0 rgba(255, 230, 180, .22);
+    opacity: .92;
+  }
+  .slip__seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    font-size: 10.5px;
+    line-height: 1;
+    color: #E5C08A;
+    border: 1px solid rgba(226, 185, 112, .5);
+    border-radius: 2px;
+    opacity: .8;
+  }
+
+  /* 正面：展开的纸签，竖排签题 */
+  .slip__front {
+    transform: rotateY(180deg);
+    gap: 8px;
+    padding: 12px 4px 10px;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 50% 16%, rgba(255, 252, 242, .96), rgba(248, 238, 216, .96) 68%),
+      linear-gradient(180deg, #FCF6E7 0%, #EFE2C4 100%);
+    border: 1px solid rgba(176, 138, 75, .8);
+    box-shadow:
+      inset 0 0 0 2px rgba(255, 253, 244, .65),
+      inset 0 0 0 3px rgba(176, 138, 75, .26),
+      0 16px 30px -8px rgba(58, 34, 12, .5),
+      0 0 26px rgba(226, 178, 92, .4);
+  }
+  .slip__front-seal {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+    line-height: 1;
+    color: #FBF3E2;
+    background: linear-gradient(150deg, #B24132, #8C2D21);
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px rgba(251, 243, 226, .5);
+    transform: rotate(-4deg);
+  }
+  .slip__title {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: clamp(17px, 4.8vw, 22px);
+    font-weight: 600;
+    letter-spacing: .18em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .slip__brand {
+    flex: 0 0 auto;
+    font-size: 8.5px;
+    letter-spacing: .06em;
+    color: var(--gold-deep);
+    opacity: .8;
+    white-space: nowrap;
+    transform: scale(.92);
+  }
+
+  /* 三根签从筒口飞出、落成扇形 */
+  @keyframes slipFly {
+    0%   { opacity: 0; transform: translate(var(--from-x), 150px) rotate(0deg) scale(.34); }
+    55%  { opacity: 1; }
+    100% { opacity: 1; transform: translateY(var(--rest-y)) rotate(var(--rot)) scale(1); }
+  }
+  .choose-layer.is-open .slip.is-flying { animation: slipFly .64s cubic-bezier(.2, .78, .26, 1.06) both; }
+  .choose-layer.is-open .slip:nth-child(2).is-flying { animation-delay: .1s; }
+  .choose-layer.is-open .slip:nth-child(3).is-flying { animation-delay: .2s; }
+
+  .choose-layer:not(.is-ready) .slip { pointer-events: none; }
+
+  /* 悬停 / 触摸：拈起的那根泛暗金光，其余略暗 */
+  .slips.has-hover .slip:not(.is-hovered):not(.is-picked) {
+    opacity: .4;
+    filter: saturate(.72) brightness(.84);
+  }
+  .slip.is-hovered:not(.is-picked),
+  .slip:focus-visible:not(.is-picked) {
+    transform: translateY(calc(var(--rest-y) - 16px)) rotate(var(--rot)) scale(1.03);
+  }
+  .slip.is-hovered:not(.is-picked) .slip__back,
+  .slip:focus-visible:not(.is-picked) .slip__back {
+    filter: brightness(1.12);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 232, 184, .3),
+      inset 0 0 0 4px rgba(38, 24, 10, .24),
+      0 18px 30px -8px rgba(58, 34, 12, .6),
+      0 0 0 1px rgba(236, 198, 124, .85),
+      0 0 24px 4px rgba(222, 172, 86, .5);
+  }
+
+  /* 选中：飞到中央、其余淡出、翻转展开 */
+  .slip.is-picked {
+    z-index: 6;
+    opacity: 1;
+    filter: none;
+    transform: translate(var(--pick-x), var(--pick-y)) scale(1.22) rotate(0deg);
+  }
+  .slips.has-picked .slip:not(.is-picked) {
+    opacity: 0;
+    filter: blur(1px);
+    transform: translateY(54px) scale(.78) rotate(0deg);
+    pointer-events: none;
+  }
+  .slip.is-picked .slip__front {
+    box-shadow:
+      inset 0 0 0 2px rgba(255, 253, 244, .7),
+      inset 0 0 0 3px rgba(176, 138, 75, .26),
+      0 20px 36px -10px rgba(58, 34, 12, .5),
+      0 0 44px 8px rgba(232, 184, 98, .6);
+  }
+
+  .choose-hint {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity .5s ease;
+  }
+  .choose-layer.is-open .choose-hint { opacity: 1; transition-delay: .75s; }
+  /* 选中后提示与底部小字同时隐去（需压在 .is-open 之后，且权重更高） */
+  .choose-layer.is-open.is-revealing .choose-prompt,
+  .choose-layer.is-open.is-revealing .choose-hint {
+    opacity: 0;
+    transition-duration: .25s;
+    transition-delay: 0s;
+  }
+
+  /* ============ 6. 按钮 ============ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 30px;
+    font-family: inherit;
+    font-size: 16px;
+    letter-spacing: .16em;
+    text-indent: .16em;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease, opacity .2s ease;
+  }
+  .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .btn:disabled { cursor: default; opacity: .55; transform: none; }
+
+  .btn-primary {
+    color: #FBF5E8;
+    background: linear-gradient(180deg, #B44636 0%, #963022 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 240, 214, .22), inset 0 -2px 0 rgba(80, 20, 12, .35), 0 10px 22px -6px rgba(126, 42, 32, .45);
+  }
+  .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(255, 240, 214, .28), inset 0 -2px 0 rgba(80, 20, 12, .35), 0 14px 26px -8px rgba(126, 42, 32, .5); }
+  .btn-primary:active:not(:disabled) { transform: translateY(0); }
+
+  .btn-lg {
+    position: relative;
+    overflow: hidden;
+    width: min(230px, 74%);
+    font-size: 17px;
+    letter-spacing: .42em;
+    text-indent: .42em;
+    --hold: 0;
+    touch-action: none;
+  }
+  /* 按住静心：按钮底部一条金线从左到右走满 */
+  .btn-lg::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: calc(var(--hold, 0) * 100%);
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(255, 232, 178, .5), #FFE9B8);
+    box-shadow: 0 0 8px rgba(255, 226, 160, .85);
+    opacity: 0;
+    transition: opacity .15s ease;
+  }
+  .btn-lg.is-holding::before { opacity: 1; }
+  body.is-breathing #btnDraw:disabled { opacity: .76; }
+  .btn-lg .btn__label {
+    position: relative;
+    z-index: 1;
+    padding-left: 0;
+  }
+  .btn-lg.is-holding:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: inset 0 0 0 1px rgba(255, 240, 214, .34), inset 0 -2px 0 rgba(80, 20, 12, .35), 0 10px 26px -4px rgba(214, 150, 82, .55);
+  }
+
+  /* 静心三秒：小呼吸环按钮 */
+  .btn-ritual {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 6px 16px 6px 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    letter-spacing: .12em;
+    color: var(--gold-deep);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .btn-ritual:hover:not(:disabled) {
+    color: var(--ink);
+    background: rgba(251, 247, 236, .62);
+    border-color: rgba(176, 138, 75, .38);
+  }
+  .btn-ritual:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .btn-ritual:disabled { cursor: default; opacity: 1; }
+
+  .mini-breath {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    overflow: visible;
+    transform-origin: 50% 50%;
+    animation: miniBreathe 3s ease-in-out infinite;
+  }
+  .mb-track { fill: none; stroke: rgba(176, 138, 75, .38); stroke-width: 2; }
+  .mb-arc {
+    fill: none;
+    stroke: var(--cinnabar);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-dasharray: 100.531;
+    stroke-dashoffset: 100.531;
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+  .mb-dot { fill: var(--gold); }
+  body.is-breathing .mini-breath { animation: miniBreathe 3s ease-in-out 1 both; }
+  body.is-breathing .mb-arc { opacity: 1; }
+
+  @keyframes miniBreathe {
+    0%, 100% { transform: scale(.86); }
+    50%      { transform: scale(1.14); }
+  }
+
+  .btn-ghost {
+    color: var(--ink-soft);
+    background: rgba(251, 247, 236, .5);
+    border-color: rgba(176, 138, 75, .5);
+  }
+  .btn-ghost:hover:not(:disabled) { color: var(--ink); border-color: var(--gold); background: var(--paper-card); }
+
+  .btn-gold {
+    color: #644817;
+    background: linear-gradient(180deg, #F6E6C4 0%, #EAD3A4 100%);
+    border-color: rgba(176, 138, 75, .6);
+    box-shadow: inset 0 1px 0 rgba(255, 252, 240, .6), 0 8px 18px -8px rgba(112, 82, 32, .38);
+  }
+  .btn-gold:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--gold); box-shadow: inset 0 1px 0 rgba(255, 252, 240, .7), 0 12px 22px -8px rgba(112, 82, 32, .42); }
+  .btn-gold:active:not(:disabled) { transform: translateY(0); }
+
+  .hint {
+    margin: 14px 0 0;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--muted);
+  }
+
+  /* ============ 7. 结果页 · 可收藏签卡 ============ */
+  #view-result { outline: none; }
+
+  .ticket-card {
+    position: relative;
+    padding: 26px 30px 24px;
+    background: linear-gradient(180deg, rgba(255, 253, 246, .97), rgba(250, 245, 231, .97));
+    border: 1px solid rgba(176, 138, 75, .55);
+    border-radius: 3px;
+    box-shadow:
+      0 0 0 4px rgba(251, 247, 236, .92),
+      0 0 0 5px rgba(176, 138, 75, .30),
+      0 24px 46px -22px rgba(74, 52, 24, .5);
+    animation: cardIn .6s cubic-bezier(.2, .72, .25, 1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(18px) scale(.985); }
+    to   { opacity: 1; transform: none; }
+  }
+  .ticket-card::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(176, 138, 75, .26);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .card-stars {
+    display: block;
+    width: min(240px, 72%);
+    height: auto;
+    margin: 0 auto 10px;
+    opacity: .85;
+  }
+
+  .result-top { text-align: center; }
+
+  .lottery-no {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 13px;
+    letter-spacing: .28em;
+    color: var(--gold-deep);
+  }
+  .lottery-no::before,
+  .lottery-no::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 34px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(176, 138, 75, .7));
+  }
+  .lottery-no::after { background: linear-gradient(270deg, transparent, rgba(176, 138, 75, .7)); }
+  .lottery-no b {
+    margin: 0 2px;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--cinnabar);
+  }
+
+  .ticket-title {
+    margin: 12px 0 6px;
+    font-size: clamp(28px, 7.6vw, 36px);
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-indent: .22em;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .7);
+  }
+
+  .glyph {
+    font-size: 18px;
+    letter-spacing: .18em;
+    color: var(--gold-deep);
+  }
+
+  .divider {
+    position: relative;
+    max-width: 280px;
+    height: 1px;
+    margin: 20px auto;
+    background: linear-gradient(90deg, transparent, rgba(176, 138, 75, .6) 20%, rgba(176, 138, 75, .6) 80%, transparent);
+  }
+  .divider::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    background: var(--paper-card);
+    border: 1px solid var(--gold);
+    transform: translate(-50%, -50%) rotate(45deg);
+    box-shadow: 0 0 0 3px var(--paper-card);
+  }
+
+  .mirror-line {
+    max-width: 470px;
+    margin: 16px auto 0;
+    padding: 0 6px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.9;
+    letter-spacing: .08em;
+    color: var(--ink-soft);
+  }
+  .mirror-line::before,
+  .mirror-line::after {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    margin: 0 9px;
+    vertical-align: middle;
+    background: var(--gold);
+    transform: rotate(45deg);
+    opacity: .7;
+  }
+
+  /* 三选一后的回响：选中即答案 */
+  .choice-line {
+    max-width: 470px;
+    margin: 8px auto 0;
+    padding: 0 6px;
+    text-align: center;
+    font-size: 13.5px;
+    line-height: 1.9;
+    letter-spacing: .1em;
+    color: var(--gold-deep);
+    text-wrap: balance;
+  }
+  .choice-line::before {
+    content: "择";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    margin-right: 8px;
+    vertical-align: 1px;
+    font-size: 10.5px;
+    line-height: 1;
+    color: #FBF3E2;
+    background: linear-gradient(150deg, #B24132, #8C2D21);
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px rgba(251, 243, 226, .45);
+    transform: rotate(-4deg);
+  }
+
+  .omen {
+    max-width: 470px;
+    margin: 0 auto;
+    padding: 0 4px;
+    text-align: center;
+    font-size: 17px;
+    line-height: 2.05;
+    letter-spacing: .02em;
+    color: var(--ink);
+  }
+
+  .sections { margin-top: 4px; }
+
+  .sec {
+    --accent: var(--gold-deep);
+    position: relative;
+    padding: 2px 0 4px 16px;
+    margin-bottom: 20px;
+  }
+  .sec::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    bottom: 4px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--accent);
+    opacity: .75;
+  }
+  .sec:last-child { margin-bottom: 0; }
+
+  .sec-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    letter-spacing: .18em;
+    color: var(--accent);
+  }
+  .sec-tag::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 5px;
+    height: 5px;
+    background: currentColor;
+    transform: rotate(45deg);
+    opacity: .9;
+  }
+  .sec p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.95;
+  }
+
+  .sec-ps { --accent: var(--teal); }
+  .sec-ph { --accent: var(--gold-deep); }
+  .sec-act {
+    --accent: var(--cinnabar);
+    margin-bottom: 0;
+    padding: 14px 16px 14px 18px;
+    background: linear-gradient(180deg, rgba(163, 58, 44, .065), rgba(163, 58, 44, .03));
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px rgba(163, 58, 44, .14);
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(176, 138, 75, .45);
+  }
+  .card-note {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.8;
+    letter-spacing: .06em;
+    color: var(--muted);
+  }
+
+  /* 田字印（白文） */
+  .stamp {
+    position: relative;
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 2px;
+    width: 58px;
+    padding: 7px 6px;
+    font-size: 14px;
+    line-height: 1.2;
+    text-align: center;
+    color: #FBF3E2;
+    background: linear-gradient(150deg, #B24132, #8C2D21);
+    border-radius: 3px;
+    transform: rotate(-5deg);
+    box-shadow: inset 0 0 0 1.5px rgba(251, 243, 226, .55), 0 4px 12px rgba(126, 42, 32, .3);
+    overflow: hidden;
+    animation: stampIn .5s .55s cubic-bezier(.2, .8, .3, 1.15) both;
+  }
+  .stamp::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--noise);
+    background-size: 90px 90px;
+    opacity: .55;
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+  .stamp span { position: relative; z-index: 1; }
+  @keyframes stampIn {
+    0%   { opacity: 0; transform: rotate(-18deg) scale(1.7); }
+    60%  { opacity: 1; transform: rotate(-4deg) scale(.96); }
+    100% { opacity: 1; transform: rotate(-5deg) scale(1); }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .actions-note {
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.8;
+    letter-spacing: .04em;
+    color: var(--muted);
+  }
+  .link-btn {
+    display: inline;
+    padding: 2px 4px;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: inherit;
+    letter-spacing: .04em;
+    color: var(--gold-deep);
+    background: none;
+    border: 0;
+    border-bottom: 1px dashed rgba(176, 138, 75, .55);
+    border-radius: 0;
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .link-btn:hover:not(:disabled) { color: var(--ink); border-color: var(--gold); }
+  .link-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .link-btn:disabled { cursor: default; opacity: .75; }
+
+  /* ============ 7.5 签文详解 · 卷轴浮层 ============ */
+  html.is-detail-open,
+  body.is-detail-open { overflow: hidden; }
+
+  .detail-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px;
+  }
+  .detail-backdrop {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(760px 520px at 50% 42%, rgba(233, 214, 176, .16), transparent 70%),
+      rgba(40, 29, 17, .64);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    animation: detailVeil .34s ease both;
+  }
+  @keyframes detailVeil {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .scroll-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(620px, 100%);
+    max-height: min(88vh, 900px);
+    animation: scrollUnroll .52s cubic-bezier(.18, .8, .24, 1) both;
+  }
+  @keyframes scrollUnroll {
+    0%   { opacity: 0; clip-path: inset(48% 0 48% 0 round 8px); }
+    35%  { opacity: 1; }
+    100% { opacity: 1; clip-path: inset(0 0 0 0 round 2px); }
+  }
+  .detail-layer.is-closing .scroll-panel {
+    animation: scrollRoll .24s ease-in both;
+  }
+  .detail-layer.is-closing .detail-backdrop {
+    animation: detailVeilOut .24s ease-in both;
+  }
+  @keyframes scrollRoll {
+    from { opacity: 1; clip-path: inset(0 0 0 0 round 2px); }
+    to   { opacity: 0; clip-path: inset(48% 0 48% 0 round 8px); }
+  }
+  @keyframes detailVeilOut {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+  }
+
+  /* 上下木轴 */
+  .scroll-rod {
+    position: relative;
+    z-index: 3;
+    flex: 0 0 auto;
+    height: 15px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #7A5F3D 0%, #3D2D1C 46%, #5C4530 78%, #34251A 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 202, .32),
+      inset 0 -1px 2px rgba(20, 12, 6, .5),
+      0 3px 8px rgba(26, 17, 8, .4);
+  }
+  .scroll-rod::before,
+  .scroll-rod::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 13px;
+    height: 25px;
+    transform: translateY(-50%);
+    border-radius: 3px;
+    background: linear-gradient(180deg, #9A7A48 0%, #57401F 55%, #77592F 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 202, .35),
+      0 2px 4px rgba(24, 15, 7, .45);
+  }
+  .scroll-rod::before { left: -9px; }
+  .scroll-rod::after { right: -9px; }
+  .scroll-rod--top { margin-bottom: -1px; }
+  .scroll-rod--bottom { margin-top: -1px; }
+
+  /* 卷心宣纸 */
+  .scroll-paper {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 34px 32px 26px;
+    background:
+      radial-gradient(520px 280px at 8% 4%, rgba(210, 182, 128, .22), transparent 70%),
+      radial-gradient(460px 280px at 94% 90%, rgba(198, 170, 116, .2), transparent 70%),
+      linear-gradient(180deg, #FCF8EE 0%, #F7F0E0 52%, #F3EAD6 100%);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(176, 138, 75, .55) rgba(176, 138, 75, .08);
+    box-shadow:
+      inset 0 0 0 1px rgba(176, 138, 75, .45),
+      inset 0 14px 20px -16px rgba(64, 42, 16, .4),
+      inset 0 -14px 20px -16px rgba(64, 42, 16, .4),
+      0 30px 64px -20px rgba(22, 14, 6, .58);
+  }
+  .scroll-paper::-webkit-scrollbar { width: 7px; }
+  .scroll-paper::-webkit-scrollbar-track { background: rgba(176, 138, 75, .08); }
+  .scroll-paper::-webkit-scrollbar-thumb {
+    background: rgba(176, 138, 75, .55);
+    border-radius: 4px;
+  }
+  .scroll-paper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--noise);
+    background-size: 240px 240px;
+    opacity: .26;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .scroll-paper::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(176, 138, 75, .24);
+    pointer-events: none;
+  }
+  .scroll-paper > * { position: relative; z-index: 1; }
+
+  .detail-close {
+    position: absolute;
+    top: 22px;
+    right: 18px;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 36px;
+    padding: 4px 12px 4px 10px;
+    font-family: inherit;
+    font-size: 12.5px;
+    letter-spacing: .12em;
+    color: var(--gold-deep);
+    background: #FBF6E9;
+    border: 1px solid rgba(176, 138, 75, .55);
+    border-radius: 999px;
+    box-shadow: 0 3px 9px rgba(60, 40, 16, .16);
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+  }
+  .detail-close:hover { color: var(--ink); border-color: var(--gold); background: #FFFDF6; }
+  .detail-close:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .detail-close span:first-child { font-size: 11px; }
+
+  .detail-head {
+    padding: 2px 46px 0;
+    text-align: center;
+  }
+  .detail-no {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 0;
+    font-size: 12.5px;
+    letter-spacing: .2em;
+    color: var(--gold-deep);
+  }
+  .detail-no b {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--cinnabar);
+  }
+  .detail-title {
+    margin: 10px 0 4px;
+    font-size: clamp(24px, 6.6vw, 30px);
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-indent: .22em;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .7);
+  }
+  .detail-glyph {
+    font-size: 15px;
+    letter-spacing: .16em;
+    color: var(--gold-deep);
+  }
+
+  .dsec {
+    --accent: var(--gold-deep);
+    position: relative;
+    margin-bottom: 22px;
+    padding: 2px 0 2px 16px;
+  }
+  .dsec::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    bottom: 4px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--accent);
+    opacity: .75;
+  }
+  .dsec .sec-tag { margin-bottom: 9px; }
+  .dsec-psy { --accent: var(--teal); }
+  .dsec-phy { --accent: var(--gold-deep); }
+  .dsec-steps { --accent: var(--cinnabar); margin-bottom: 0; }
+
+  .detail-text {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 2.02;
+    letter-spacing: .01em;
+    text-align: justify;
+    color: var(--ink);
+  }
+
+  .detail-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: ds;
+  }
+  .detail-steps li {
+    position: relative;
+    counter-increment: ds;
+    margin: 0 0 13px;
+    padding-left: 33px;
+    font-size: 15.5px;
+    line-height: 1.95;
+    text-align: justify;
+    color: var(--ink);
+  }
+  .detail-steps li:last-child { margin-bottom: 0; }
+  .detail-steps li::before {
+    content: counter(ds);
+    position: absolute;
+    left: 0;
+    top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    font-size: 11.5px;
+    line-height: 1;
+    color: #FBF3E2;
+    background: linear-gradient(150deg, #B24132, #8C2D21);
+    border-radius: 2px;
+    transform: rotate(-3deg);
+    box-shadow: inset 0 0 0 1px rgba(251, 243, 226, .42);
+  }
+
+  .detail-disclaimer {
+    margin: 24px 0 0;
+    padding-top: 13px;
+    border-top: 1px dashed rgba(176, 138, 75, .5);
+    font-size: 12px;
+    line-height: 1.85;
+    letter-spacing: .04em;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--muted);
+  }
+  .detail-close-bottom {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    margin: 16px 0 0;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: .16em;
+    text-indent: .16em;
+    color: var(--gold-deep);
+    background: rgba(251, 247, 236, .6);
+    border: 1px solid rgba(176, 138, 75, .5);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+  }
+  .detail-close-bottom:hover { color: var(--ink); border-color: var(--gold); background: var(--paper-card); }
+  .detail-close-bottom:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .detail-seal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 10px auto 0;
+    font-size: 14px;
+    color: rgba(163, 58, 44, .72);
+    border: 1.5px solid rgba(163, 58, 44, .55);
+    border-radius: 2px;
+    background: rgba(163, 58, 44, .04);
+    transform: rotate(-6deg);
+    pointer-events: none;
+  }
+
+  /* ============ 8. 响应式 ============ */
+  @media (max-width: 480px) {
+    main { padding: 28px 16px 20px; }
+    #view-input { max-width: 100%; }
+    .lead { margin: 18px 0; font-size: 14.5px; }
+    .ticket-card { padding: 22px 18px 20px; }
+    .ticket-card::before { inset: 4px; }
+    .card-stars { width: 80%; }
+    .omen { font-size: 16px; line-height: 2; }
+    .mirror-line { font-size: 13.5px; letter-spacing: .05em; }
+    .choice-line { font-size: 12.5px; letter-spacing: .02em; padding: 0 2px; }
+    .choice-line::before {
+      width: 15px;
+      height: 15px;
+      margin-right: 5px;
+      font-size: 9.5px;
+      vertical-align: 0;
+    }
+    .sec p { font-size: 15.5px; }
+    .choose-layer { gap: 22px; padding: 22px 12px calc(22px + env(safe-area-inset-bottom, 0px)); }
+    .choose-prompt { gap: 8px; font-size: 16px; letter-spacing: .1em; text-indent: .1em; }
+    .choose-hint { font-size: 11.5px; letter-spacing: .06em; }
+    .slip { width: clamp(60px, 17vw, 74px); height: clamp(188px, 53vw, 214px); }
+    .btn { min-height: 50px; padding: 0 18px; font-size: 15.5px; letter-spacing: .1em; text-indent: .1em; }
+    .btn-lg { width: min(240px, 82%); min-height: 52px; font-size: 16.5px; letter-spacing: .38em; text-indent: .38em; }
+    .actions { gap: 10px; margin-top: 20px; }
+    .actions .btn { flex: 1 1 calc(50% - 5px); min-width: 0; }
+    .actions #btnDetail { flex-basis: 100%; }
+    .card-foot { gap: 12px; }
+    body > footer { padding: 16px 18px 26px; font-size: 12.5px; }
+    .detail-layer { padding: 12px 10px; align-items: center; }
+    .scroll-panel { max-height: 90dvh; }
+    .scroll-paper { padding: 30px 19px 22px; }
+    .detail-close { top: 19px; right: 12px; min-height: 38px; padding: 4px 11px 4px 9px; }
+    .detail-head { padding: 2px 40px 0; }
+    .detail-title { margin-top: 8px; }
+    .detail-text, .detail-steps li { font-size: 15px; line-height: 1.95; }
+    .dsec { margin-bottom: 20px; padding-left: 13px; }
+    .detail-steps li { padding-left: 30px; }
+  }
+
+  /* 桌面版：三根签略微放大，撑住留白 */
+  @media (min-width: 720px) {
+    .choose-layer { gap: 36px; }
+    .slips { gap: 34px; }
+    .slip { width: 92px; height: 280px; }
+    .slip__char { font-size: 34px; }
+    .slip__title { font-size: 24px; }
+    .slip__stars { width: 62%; }
+  }
+
+  /* 矮屏（横屏手机等）：三根签收窄，避免上下溢出 */
+  @media (max-height: 600px) and (orientation: landscape) {
+    .choose-layer { gap: 10px; padding: 10px 16px; }
+    .choose-prompt { font-size: 15px; }
+    .slip { width: 52px; height: 148px; }
+    .slip__stars { width: 56%; }
+    .slip__char { font-size: 20px; margin: 2px 0 3px; }
+    .slip__seal { width: 14px; height: 14px; font-size: 9px; }
+    .slip__front { gap: 4px; padding: 7px 3px 6px; }
+    .slip__front-seal { width: 16px; height: 16px; font-size: 9.5px; }
+    .slip__title { font-size: 15px; letter-spacing: .1em; }
+    .slip__brand { font-size: 7px; }
+    .choose-hint { display: none; }
+  }
+
+  /* ============ 9. 桌面装裱框线 ============ */
+  @media (min-width: 900px) {
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 18px;
+      z-index: 0;
+      pointer-events: none;
+      border: 1px solid rgba(176, 138, 75, .28);
+      outline: 1px solid rgba(176, 138, 75, .10);
+      outline-offset: 4px;
+    }
+  }
+
+  /* ============ 10. 动效降级 ============ */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* ============ 11. 打印（作为保存 PNG 之外的备用方案） ============ */
+  @media print {
+    body { background: #FFFFFF !important; }
+    body::before, body::after, .veil, .actions, .actions-note, .hero, #view-input, .choose-layer, .detail-layer { display: none !important; }
+    main { max-width: none; padding: 0; }
+    .ticket-card {
+      box-shadow: none;
+      border-color: rgba(176, 138, 75, .7);
+      animation: none;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .site-footer { margin-top: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <!-- ============ 输入页 ============ -->
+  <section id="view-input" class="view" tabindex="-1">
+    <header class="hero">
+      <svg class="star-map" viewBox="0 0 260 40" aria-hidden="true">
+        <path d="M18 26 L52 14 L86 24 L124 8 L158 22 L196 12 L242 24" fill="none" stroke="#B08A4B" stroke-width=".9" opacity=".55"/>
+        <g fill="#B08A4B">
+          <circle cx="18" cy="26" r="1.6"/><circle cx="52" cy="14" r="1.2"/><circle cx="86" cy="24" r="2"/>
+          <circle cx="124" cy="8" r="1.3"/><circle cx="158" cy="22" r="1.8"/><circle cx="196" cy="12" r="1.2"/><circle cx="242" cy="24" r="1.6"/>
+        </g>
+        <g fill="#A33A2C" opacity=".8"><circle cx="124" cy="8" r="1.4"/></g>
+      </svg>
+
+      <div class="seal" aria-hidden="true">问</div>
+      <h1 class="title">赛博问签</h1>
+      <p class="subtitle">玄学符号遇上心理学和哲学</p>
+
+      <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+    </header>
+
+    <p class="lead">
+      静心三秒，在心中默念你当下的困惑或心愿。
+      <span class="lead-sub">不必写下它。签筒回你一段话——不是预言，是让你看清自己。</span>
+    </p>
+
+    <div class="oracle">
+      <!-- 罗盘（背景水印，缓慢旋转） -->
+      <svg class="compass" viewBox="0 0 360 360" aria-hidden="true">
+        <g fill="none" stroke="#B08A4B">
+          <circle cx="180" cy="180" r="174" stroke-width="1" opacity=".35"/>
+          <circle cx="180" cy="180" r="162" stroke-width="3" opacity=".42" stroke-dasharray="1.5 7.6"/>
+          <circle cx="180" cy="180" r="140" stroke-width="1" opacity=".35"/>
+          <circle cx="180" cy="180" r="104" stroke-width="1" opacity=".3" stroke-dasharray="3 6"/>
+          <circle cx="180" cy="180" r="62" stroke-width="1" opacity=".38"/>
+          <circle cx="180" cy="180" r="14" stroke-width="1" opacity=".5"/>
+        </g>
+        <g stroke="#B08A4B" stroke-width="1" opacity=".26">
+          <line x1="180" y1="8" x2="180" y2="352"/>
+          <line x1="8" y1="180" x2="352" y2="180"/>
+          <line x1="58" y1="58" x2="302" y2="302"/>
+          <line x1="302" y1="58" x2="58" y2="302"/>
+        </g>
+        <path d="M180 86 L188 180 L180 274 L172 180 Z" fill="none" stroke="#A33A2C" stroke-width="1.4" opacity=".5"/>
+        <path d="M180 86 L184 180 L180 274 L176 180 Z" fill="#A33A2C" opacity=".18"/>
+        <g fill="#86642C" font-size="14" font-family="Songti SC, SimSun, serif" text-anchor="middle" opacity=".78">
+          <text x="180" y="46">离</text>
+          <text x="180" y="326">坎</text>
+          <text x="32" y="185">震</text>
+          <text x="328" y="185">兑</text>
+          <text x="76" y="86">巽</text>
+          <text x="284" y="86">坤</text>
+          <text x="76" y="288">艮</text>
+          <text x="284" y="288">乾</text>
+        </g>
+        <circle cx="180" cy="180" r="4" fill="#B08A4B" opacity=".5"/>
+      </svg>
+
+      <!-- 木雕六棱签筒：蜂蜡木色 · 竖排阴刻 · 深木签条 -->
+      <svg class="shaker" viewBox="0 0 220 300" role="img" aria-label="签筒">
+        <defs>
+          <linearGradient id="woodFront" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#D9A85F"/>
+            <stop offset=".18" stop-color="#D2A053"/>
+            <stop offset=".55" stop-color="#C8964B"/>
+            <stop offset=".85" stop-color="#BC8A40"/>
+            <stop offset="1" stop-color="#AE7E38"/>
+          </linearGradient>
+          <linearGradient id="woodLeft" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#9A6F34"/>
+            <stop offset="1" stop-color="#B78941"/>
+          </linearGradient>
+          <linearGradient id="woodRight" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#B2833C"/>
+            <stop offset="1" stop-color="#93672D"/>
+          </linearGradient>
+          <linearGradient id="woodShade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFE6B4" stop-opacity=".36"/>
+            <stop offset=".12" stop-color="#FFE6B4" stop-opacity=".08"/>
+            <stop offset=".72" stop-color="#6B4415" stop-opacity="0"/>
+            <stop offset="1" stop-color="#5A3812" stop-opacity=".3"/>
+          </linearGradient>
+          <linearGradient id="slipWood" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#2C1D11"/>
+            <stop offset=".32" stop-color="#4A3420"/>
+            <stop offset=".6" stop-color="#593F26"/>
+            <stop offset="1" stop-color="#322214"/>
+          </linearGradient>
+          <linearGradient id="slipWoodLit" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#3A2816"/>
+            <stop offset=".3" stop-color="#654A2B"/>
+            <stop offset=".62" stop-color="#745431"/>
+            <stop offset="1" stop-color="#3E2B18"/>
+          </linearGradient>
+          <radialGradient id="cavity" cx=".5" cy=".9" r=".95">
+            <stop offset="0" stop-color="#38240F"/>
+            <stop offset="1" stop-color="#6C4A20"/>
+          </radialGradient>
+          <pattern id="grain" width="110" height="24" patternUnits="userSpaceOnUse">
+            <g fill="none" stroke="#7A4E18" stroke-width=".9">
+              <path d="M0 3 C 22 1.6, 44 4.2, 66 2.8 S 98 3.6, 110 3" opacity=".26"/>
+              <path d="M0 8 C 18 9.2, 40 7.4, 60 8.6 S 94 8, 110 8.8" opacity=".18"/>
+              <path d="M0 13.5 C 26 12.4, 48 14.6, 72 13.4 S 100 14, 110 13.6" opacity=".22"/>
+              <path d="M0 18 C 20 19, 46 17.6, 68 18.8 S 96 18.2, 110 18.6" opacity=".14"/>
+            </g>
+            <g fill="none" stroke="#F4D69E" stroke-width=".6" opacity=".2">
+              <path d="M0 5.6 C 30 4.6, 56 6.4, 84 5.4 S 104 5.8, 110 5.5"/>
+              <path d="M0 16 C 26 16.8, 50 15.2, 76 16.4 S 102 15.8, 110 16.2"/>
+            </g>
+          </pattern>
+        </defs>
+
+        <!-- 底影 -->
+        <ellipse cx="111" cy="252" rx="90" ry="12" fill="rgba(74, 48, 18, .18)"/>
+        <ellipse cx="111" cy="249" rx="64" ry="8" fill="rgba(52, 32, 10, .16)"/>
+
+        <!-- 六棱筒口：内腔 + 后沿 -->
+        <polygon points="56,104 166,104 184,110 166,116 56,116 38,110" fill="url(#cavity)"/>
+        <polyline points="38,110 56,104 166,104 184,110" fill="none" stroke="#D2A45C" stroke-width="1.2" opacity=".6"/>
+
+        <!-- 深木签条：圆头、扇形插放、金色刻纹 -->
+        <g>
+          <g transform="rotate(-16 111 128)">
+            <rect x="105.5" y="38" width="11" height="96" rx="5.5" fill="url(#slipWood)"/>
+            <rect x="105.5" y="38" width="11" height="96" rx="5.5" fill="none" stroke="#C99C50" stroke-width=".5" opacity=".42"/>
+            <circle cx="111" cy="49" r="1.5" fill="#D9AF66" opacity=".78"/>
+            <line x1="111" y1="57" x2="111" y2="74" stroke="#D9AF66" stroke-width="1.1" opacity=".46" stroke-linecap="round"/>
+            <line x1="111" y1="80" x2="111" y2="98" stroke="#D9AF66" stroke-width="1.1" opacity=".28" stroke-linecap="round"/>
+          </g>
+          <g transform="rotate(-11 111 128)">
+            <rect x="105.5" y="27" width="11" height="107" rx="5.5" fill="url(#slipWood)"/>
+            <rect x="105.5" y="27" width="11" height="107" rx="5.5" fill="none" stroke="#C99C50" stroke-width=".5" opacity=".42"/>
+            <circle cx="111" cy="38" r="1.5" fill="#D9AF66" opacity=".78"/>
+            <line x1="111" y1="46" x2="111" y2="64" stroke="#D9AF66" stroke-width="1.1" opacity=".46" stroke-linecap="round"/>
+            <line x1="111" y1="70" x2="111" y2="92" stroke="#D9AF66" stroke-width="1.1" opacity=".28" stroke-linecap="round"/>
+          </g>
+          <g transform="rotate(-6 111 128)">
+            <rect x="105.5" y="18" width="11" height="116" rx="5.5" fill="url(#slipWoodLit)"/>
+            <rect x="105.5" y="18" width="11" height="116" rx="5.5" fill="none" stroke="#D2A65A" stroke-width=".5" opacity=".5"/>
+            <circle cx="111" cy="29" r="1.5" fill="#E2B96F" opacity=".85"/>
+            <line x1="111" y1="37" x2="111" y2="56" stroke="#E2B96F" stroke-width="1.1" opacity=".52" stroke-linecap="round"/>
+            <line x1="111" y1="62" x2="111" y2="86" stroke="#E2B96F" stroke-width="1.1" opacity=".32" stroke-linecap="round"/>
+          </g>
+          <g transform="rotate(-2 111 128)">
+            <rect x="105.5" y="12" width="11" height="122" rx="5.5" fill="url(#slipWoodLit)"/>
+            <rect x="105.5" y="12" width="11" height="122" rx="5.5" fill="none" stroke="#D2A65A" stroke-width=".5" opacity=".5"/>
+            <circle cx="111" cy="23" r="1.5" fill="#E2B96F" opacity=".85"/>
+            <line x1="111" y1="31" x2="111" y2="50" stroke="#E2B96F" stroke-width="1.1" opacity=".52" stroke-linecap="round"/>
+            <line x1="111" y1="56" x2="111" y2="82" stroke="#E2B96F" stroke-width="1.1" opacity=".32" stroke-linecap="round"/>
+          </g>
+          <g transform="rotate(2.5 111 128)">
+            <rect x="105.5" y="10" width="11" height="124" rx="5.5" fill="url(#slipWoodLit)"/>
+            <rect x="105.5" y="10" width="11" height="124" rx="5.5" fill="none" stroke="#D2A65A" stroke-width=".5" opacity=".5"/>
+            <circle cx="111" cy="21" r="1.5" fill="#E2B96F" opacity=".85"/>
+            <line x1="111" y1="29" x2="111" y2="48" stroke="#E2B96F" stroke-width="1.1" opacity=".52" stroke-linecap="round"/>
+            <line x1="111" y1="54" x2="111" y2="80" stroke="#E2B96F" stroke-width="1.1" opacity=".32" stroke-linecap="round"/>
+          </g>
+          <g transform="rotate(7 111 128)">
+            <rect x="105.5" y="16" width="11" height="118" rx="5.5" fill="url(#slipWoodLit)"/>
+            <rect x="105.5" y="16" width="11" height="118" rx="5.5" fill="none" stroke="#D2A65A" stroke-width=".5" opacity=".5"/>
+            <circle cx="111" cy="27" r="1.5" fill="#E2B96F" opacity=".85"/>
+            <line x1="111" y1="35" x2="111" y2="54" stroke="#E2B96F" stroke-width="1.1" opacity=".52" stroke-linecap="round"/>
+            <line x1="111" y1="60" x2="111" y2="86" stroke="#E2B96F" stroke-width="1.1" opacity=".32" stroke-linecap="round"/>
+          </g>
+          <g transform="rotate(12 111 128)">
+            <rect x="105.5" y="25" width="11" height="109" rx="5.5" fill="url(#slipWood)"/>
+            <rect x="105.5" y="25" width="11" height="109" rx="5.5" fill="none" stroke="#C99C50" stroke-width=".5" opacity=".42"/>
+            <circle cx="111" cy="36" r="1.5" fill="#D9AF66" opacity=".78"/>
+            <line x1="111" y1="44" x2="111" y2="62" stroke="#D9AF66" stroke-width="1.1" opacity=".46" stroke-linecap="round"/>
+            <line x1="111" y1="68" x2="111" y2="92" stroke="#D9AF66" stroke-width="1.1" opacity=".28" stroke-linecap="round"/>
+          </g>
+          <g transform="rotate(17 111 128)">
+            <rect x="105.5" y="36" width="11" height="98" rx="5.5" fill="url(#slipWood)"/>
+            <rect x="105.5" y="36" width="11" height="98" rx="5.5" fill="none" stroke="#C99C50" stroke-width=".5" opacity=".42"/>
+            <circle cx="111" cy="47" r="1.5" fill="#D9AF66" opacity=".78"/>
+            <line x1="111" y1="55" x2="111" y2="72" stroke="#D9AF66" stroke-width="1.1" opacity=".46" stroke-linecap="round"/>
+            <line x1="111" y1="78" x2="111" y2="98" stroke="#D9AF66" stroke-width="1.1" opacity=".28" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- 左侧面 -->
+        <polygon points="38,110 56,116 56,236 38,228" fill="url(#woodLeft)"/>
+        <polygon points="38,110 56,116 56,236 38,228" fill="url(#grain)" opacity=".7"/>
+        <!-- 右侧面 -->
+        <polygon points="166,116 184,110 184,228 166,236" fill="url(#woodRight)"/>
+        <polygon points="166,116 184,110 184,228 166,236" fill="url(#grain)" opacity=".7"/>
+        <!-- 正面 -->
+        <rect x="56" y="116" width="110" height="120" fill="url(#woodFront)"/>
+        <rect x="56" y="116" width="110" height="120" fill="url(#grain)"/>
+        <rect x="56" y="116" width="110" height="120" fill="url(#woodShade)"/>
+
+        <!-- 棱线与顶口亮边 -->
+        <line x1="56" y1="116" x2="56" y2="236" stroke="#7E561F" stroke-width="1" opacity=".45"/>
+        <line x1="166" y1="116" x2="166" y2="236" stroke="#7E561F" stroke-width="1" opacity=".4"/>
+        <line x1="57.2" y1="118" x2="57.2" y2="234" stroke="#F6DBA6" stroke-width=".8" opacity=".3"/>
+        <line x1="167.2" y1="118" x2="167.2" y2="234" stroke="#F6DBA6" stroke-width=".8" opacity=".22"/>
+        <polyline points="38,110 56,116 166,116 184,110" fill="none" stroke="#F0CB86" stroke-width="1.6" opacity=".9"/>
+        <polyline points="38,112.2 56,118.2 166,118.2 184,112.2" fill="none" stroke="#6B4516" stroke-width="1.2" opacity=".35"/>
+        <path d="M38 228 L56 236 L166 236 L184 228" fill="none" stroke="#5C3910" stroke-width="1.3" opacity=".45"/>
+
+        <!-- 正面阴刻：赛博问签（竖排） -->
+        <g font-family="Songti SC, STSong, SimSun, serif" font-size="17" font-weight="600" text-anchor="middle">
+          <g fill="#F6DBA6" opacity=".55" transform="translate(.8 1.1)">
+            <text x="111" y="148">赛</text>
+            <text x="111" y="170">博</text>
+            <text x="111" y="192">问</text>
+            <text x="111" y="214">签</text>
+          </g>
+          <g fill="#9E712F" opacity=".92">
+            <text x="111" y="148">赛</text>
+            <text x="111" y="170">博</text>
+            <text x="111" y="192">问</text>
+            <text x="111" y="214">签</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <button id="btnDraw" class="btn btn-primary btn-lg" type="button"
+      aria-label="摇签。轻点直接摇，按住一秒静心摇">
+      <span class="btn__label">摇签</span>
+    </button>
+    <p class="hint">轻点即摇 · 按住一秒静心 · 默念即可</p>
+
+    <button id="btnBreath" class="btn-ritual" type="button">
+      <svg class="mini-breath" viewBox="0 0 40 40" aria-hidden="true">
+        <circle class="mb-track" cx="20" cy="20" r="16"/>
+        <circle class="mb-arc" id="mbArc" cx="20" cy="20" r="16" transform="rotate(-90 20 20)"/>
+        <circle class="mb-dot" cx="20" cy="20" r="3.2"/>
+      </svg>
+      <span id="btnBreathText" aria-live="polite">静心三秒，再摇签</span>
+    </button>
+  </section>
+
+  <!-- ============ 结果页 ============ -->
+  <section id="view-result" class="view" tabindex="-1" hidden>
+    <article class="ticket-card">
+      <svg class="card-stars" viewBox="0 0 260 40" aria-hidden="true">
+        <path d="M18 26 L52 14 L86 24 L124 8 L158 22 L196 12 L242 24" fill="none" stroke="#B08A4B" stroke-width=".9" opacity=".5"/>
+        <g fill="#B08A4B">
+          <circle cx="18" cy="26" r="1.5"/><circle cx="52" cy="14" r="1.1"/><circle cx="86" cy="24" r="1.9"/>
+          <circle cx="124" cy="8" r="1.2"/><circle cx="158" cy="22" r="1.7"/><circle cx="196" cy="12" r="1.1"/><circle cx="242" cy="24" r="1.5"/>
+        </g>
+        <g fill="#A33A2C" opacity=".8"><circle cx="124" cy="8" r="1.3"/></g>
+      </svg>
+
+      <header class="result-top">
+        <div class="lottery-no">第 <b id="lotteryNo">—</b> 签</div>
+        <h2 id="ticketTitle" class="ticket-title">—</h2>
+        <div id="glyph" class="glyph">—</div>
+      </header>
+
+      <p id="mirrorLine" class="mirror-line">这支随机签文，是你此刻潜意识的镜子。</p>
+      <p id="choiceLine" class="choice-line">你选中的不是偶然，而是此刻愿意看见的答案。</p>
+
+      <div class="divider" aria-hidden="true"></div>
+      <p id="omen" class="omen">—</p>
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="sections">
+        <section class="sec sec-ps">
+          <div id="psTag" class="sec-tag">心理学</div>
+          <p id="psBody">—</p>
+        </section>
+
+        <section class="sec sec-ph">
+          <div id="phTag" class="sec-tag">哲学</div>
+          <p id="phBody">—</p>
+        </section>
+
+        <section class="sec sec-act">
+          <div class="sec-tag">今日一小步</div>
+          <p id="actBody">—</p>
+        </section>
+      </div>
+
+      <footer class="card-foot">
+        <p class="card-note">随机签文<br>仅供自我对话与觉察</p>
+        <div class="stamp" aria-hidden="true"><span>赛</span><span>博</span><span>问</span><span>签</span></div>
+      </footer>
+    </article>
+
+    <div class="actions">
+      <button id="btnDetail" class="btn btn-primary" type="button" aria-haspopup="dialog" aria-controls="detailLayer">签文详解</button>
+      <button id="btnAgain" class="btn btn-ghost" type="button">再抽一签</button>
+      <button id="btnSave" class="btn btn-gold" type="button">保存签卡</button>
+    </div>
+    <p class="actions-note">保存为竖版 PNG 签卡，仅含简版，可收藏或直接打印。 · <button id="btnCopy" class="link-btn" type="button">复制简版签文</button></p>
+  </section>
+</main>
+
+<!-- 三签浮现：三根同桶签文，凭直觉选一根 -->
+<div id="chooseLayer" class="choose-layer" hidden>
+  <p class="choose-prompt">心念已定，请凭直觉选一根</p>
+
+  <div id="slips" class="slips" role="group" aria-label="三根背面朝上的签，凭直觉选一根">
+    <button class="slip" type="button" data-slot="0" aria-label="第一根签">
+      <span class="slip__inner">
+        <span class="slip__face slip__back" aria-hidden="true">
+          <svg class="slip__stars" viewBox="0 0 54 78" aria-hidden="true">
+            <path d="M10 62 L20 40 L34 46 L44 18 L28 12 L20 40" fill="none" stroke="#E2B96F" stroke-width="1.1" opacity=".55"/>
+            <g fill="#F0CB86">
+              <circle cx="10" cy="62" r="1.8"/><circle cx="20" cy="40" r="1.4"/><circle cx="34" cy="46" r="2.1"/>
+              <circle cx="44" cy="18" r="1.5"/><circle cx="28" cy="12" r="1.7"/>
+            </g>
+            <circle cx="44" cy="18" r="1.5" fill="#C85A44"/>
+          </svg>
+          <span class="slip__char">签</span>
+          <span class="slip__seal">问</span>
+        </span>
+        <span class="slip__face slip__front" aria-hidden="true">
+          <span class="slip__front-seal">签</span>
+          <span class="slip__title"></span>
+          <span class="slip__brand">赛博问签</span>
+        </span>
+      </span>
+    </button>
+
+    <button class="slip" type="button" data-slot="1" aria-label="第二根签">
+      <span class="slip__inner">
+        <span class="slip__face slip__back" aria-hidden="true">
+          <svg class="slip__stars" viewBox="0 0 54 78" aria-hidden="true">
+            <path d="M10 62 L20 40 L34 46 L44 18 L28 12 L20 40" fill="none" stroke="#E2B96F" stroke-width="1.1" opacity=".55"/>
+            <g fill="#F0CB86">
+              <circle cx="10" cy="62" r="1.8"/><circle cx="20" cy="40" r="1.4"/><circle cx="34" cy="46" r="2.1"/>
+              <circle cx="44" cy="18" r="1.5"/><circle cx="28" cy="12" r="1.7"/>
+            </g>
+            <circle cx="44" cy="18" r="1.5" fill="#C85A44"/>
+          </svg>
+          <span class="slip__char">签</span>
+          <span class="slip__seal">问</span>
+        </span>
+        <span class="slip__face slip__front" aria-hidden="true">
+          <span class="slip__front-seal">签</span>
+          <span class="slip__title"></span>
+          <span class="slip__brand">赛博问签</span>
+        </span>
+      </span>
+    </button>
+
+    <button class="slip" type="button" data-slot="2" aria-label="第三根签">
+      <span class="slip__inner">
+        <span class="slip__face slip__back" aria-hidden="true">
+          <svg class="slip__stars" viewBox="0 0 54 78" aria-hidden="true">
+            <path d="M10 62 L20 40 L34 46 L44 18 L28 12 L20 40" fill="none" stroke="#E2B96F" stroke-width="1.1" opacity=".55"/>
+            <g fill="#F0CB86">
+              <circle cx="10" cy="62" r="1.8"/><circle cx="20" cy="40" r="1.4"/><circle cx="34" cy="46" r="2.1"/>
+              <circle cx="44" cy="18" r="1.5"/><circle cx="28" cy="12" r="1.7"/>
+            </g>
+            <circle cx="44" cy="18" r="1.5" fill="#C85A44"/>
+          </svg>
+          <span class="slip__char">签</span>
+          <span class="slip__seal">问</span>
+        </span>
+        <span class="slip__face slip__front" aria-hidden="true">
+          <span class="slip__front-seal">签</span>
+          <span class="slip__title"></span>
+          <span class="slip__brand">赛博问签</span>
+        </span>
+      </span>
+    </button>
+  </div>
+
+  <p class="choose-hint">悬停或轻触可拈起 · 选中即展开</p>
+</div>
+
+<!-- 签文详解：卷轴浮层，按需展开，不默认铺开 -->
+<div id="detailLayer" class="detail-layer" hidden>
+  <div class="detail-backdrop" data-close-detail></div>
+  <div class="scroll-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle" aria-describedby="detailDisclaimer">
+    <div class="scroll-rod scroll-rod--top" aria-hidden="true"></div>
+    <button id="btnDetailClose" class="detail-close" type="button" aria-label="收起卷轴，返回签卡">
+      <span aria-hidden="true">✕</span><span>收起</span>
+    </button>
+    <div class="scroll-paper" id="detailPaper">
+      <header class="detail-head">
+        <p class="detail-no">第 <b id="detailNo">—</b> 签 · 详解</p>
+        <h2 id="detailTitle" class="detail-title">—</h2>
+        <div id="detailGlyph" class="detail-glyph">—</div>
+        <div class="detail-seal" aria-hidden="true">签</div>
+      </header>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <section class="dsec dsec-psy">
+        <div id="detailPsyTag" class="sec-tag">心理机制</div>
+        <p id="detailPsy" class="detail-text"></p>
+      </section>
+
+      <section class="dsec dsec-phy">
+        <div id="detailPhyTag" class="sec-tag">哲学视角</div>
+        <p id="detailPhy" class="detail-text"></p>
+      </section>
+
+      <section class="dsec dsec-steps">
+        <div class="sec-tag">细步拆解</div>
+        <ol id="detailSteps" class="detail-steps"></ol>
+      </section>
+
+      <p id="detailDisclaimer" class="detail-disclaimer"></p>
+      <button id="btnDetailCloseBottom" class="detail-close-bottom" type="button">收起卷轴，返回签卡</button>
+    </div>
+    <div class="scroll-rod scroll-rod--bottom" aria-hidden="true"></div>
+  </div>
+</div>
+
+<div class="veil" aria-hidden="true"></div>
+
+<footer class="site-footer" role="contentinfo">
+  <p class="footer-title">免责声明</p>
+  <p class="footer-text">
+    《赛博问签》是课程创意项目。全部签文由随机算法从预设文案中抽取，仅作娱乐与自我觉察之用，
+    <strong>不构成预测、心理诊断，也不构成医疗、法律、投资或任何人生决策建议</strong>。
+    请勿依据签文做重要决定。若你正经历持续的情绪困扰，请向信任的人或专业心理工作者求助。
+  </p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     1. 数据层
+     - 12 个主题桶，每桶 3 套签文，共 36 套
+     - 抽签：先随机抽一个主题桶，再从同一桶取 3 套不同签文供三选一
+     - 一套签的意象 / 心理学 / 哲学 / 行动写在同一对象里，不可拆开
+     - 每套另带 detail（详解）：与简版同一主题桶、同一套逻辑，只在用户点开时展示
+     ========================================================= */
+  var MIRROR_LINE = '这支随机签文，是你此刻潜意识的镜子。';
+  var CHOICE_LINE = '你选中的不是偶然，而是此刻愿意看见的答案。';
+  var DETAIL_DISCLAIMER = '本详解为心理科普与自我觉察参考，不构成决策或迷信依据。';
+
+  var THEMES = [
+    {
+      id: 'action',
+      label: '拖延与行动',
+      hint: '想做的事总在明天',
+      tickets: [{
+        id: 'action-01',
+        title: '云开见月',
+        glyph: '☁ → ☾',
+        omen: '云还没散，月已在后面等你。你等的不是时机，是抬手。',
+        ps: { concept: '行为激活', body: '情绪跟着动作走。先做五分钟，动机才会上路。' },
+        ph: { school: '斯多葛', who: '马可·奥勒留', body: '别等状态对了才开始。眼前这一小步，就是此刻能握住的事。' },
+        act: '不妨定个五分钟的小闹钟，只陪自己迈出第一步。',
+        detail: {
+          psy: '心理学里有个说法叫「行为激活」：情绪常常跟在动作后面，而不是动作的前提。我们总想等心情好了再开始，可一直坐着不动，心情也很难自己变好。比如不想复习的时候，先别逼自己爱学习，只把书摊开、读一页，人往往会慢慢进入状态。有研究让人先动起来再测心情，结果比干等的人更积极。不是先有劲才动，是动了才慢慢有劲。动起来以后，哪怕只完成一点点，心里也会松开一些。',
+          phy: '斯多葛派的马可·奥勒留提醒我们：别等状态对了才出发。就像夜里赶路，不必等整条路都亮起来，提灯照见脚下这一步，走稳了，下一步自然会显出来。把力气用在迈步上，而不是用在担心路上。路是一步一步亮起来的。',
+          steps: ['定一个五分钟的小闹钟，告诉自己只做开头那一小步，比如只打开书或只写标题。时间不必长，开始就算数。', '时间到了在纸上打个勾，对自己说一句：今天已经开了头。勾画得随意一点就好。', '如果还想继续，就再加五分钟；如果不想，就安心停下，明天接着来。停下来的地方，明天接着走。']
+        }
+      }, {
+        id: 'action-02',
+        title: '先落一笔',
+        glyph: '✎ ·',
+        omen: '纸一直空着，墨就干在砚里。此刻这张签落在你手里，像有人把笔递过来：先落一笔，歪的也算。',
+        ps: { concept: '情绪调节', body: '拖，是在躲开开始前那点不舒服。先做两分钟，情绪退了，人就跟上。' },
+        ph: { school: '阳明心学', who: '王阳明', body: '知而不行，只是未知。真知道，是在动手那一下才长出来的。' },
+        act: '可以试着打开最想逃的那份文档，先写一句最丑的开头也无妨。',
+        detail: {
+          psy: '很多时候，拖不是懒，是在躲开「开始」前那点不舒服：怕写不好、怕做不完。心理学发现，这种不舒服来得快，退得也快。先做上两分钟，情绪降下来，人就跟上了。比如对着空白文档刷了半天手机，不妨先打一行最丑的字，写完常常发现也没那么难。拖住你的往往不是事情本身，是开头上那几分钟的别扭。熬过这几分钟，后面的路会顺很多。所以目标不是一次做完，只是先让笔动起来。',
+          phy: '王阳明说「知而不行，只是未知」。真知道，是在动手那一下才长出来的。就像学游泳，在岸上把动作背得再熟，不下水，身体永远学不会。道理也一样，做过了，它才真正属于你。先下水，再学姿势，也不算晚。',
+          steps: ['打开最想逃的那份文档，只打开，不要求自己马上写好。桌面乱一点也不要紧。', '先写一句最丑的开头，心里默许它之后可以被删掉。写得丑一点也没关系。', '只写两分钟，闹钟响了就可以停，也算今天赢了一次。写不下去时，明天再接着写。']
+        }
+      }, {
+        id: 'action-03',
+        title: '如约点灯',
+        glyph: '◷ ✦',
+        omen: '别等心火旺。灯到点就亮，人到点就到。一个小小的仪式，比决心可靠。',
+        ps: { concept: '执行意图', body: '别对意志力发誓，给场景下指令：到哪、几点、做什么。事前定好，行动就少跟情绪商量。' },
+        ph: { school: '船山学', who: '王夫之', body: '行里能长出知，光想长不出行。先走，道理会在脚下慢慢清楚。' },
+        act: '可以轻轻写下一句约定：「明早九点坐下，先写第一行」。',
+        detail: {
+          psy: '有个好用的办法叫「执行意图」：别跟意志力发誓，给场景下指令——到哪、几点、做什么。事前定好，行动时就少跟情绪商量。比如把「明天要学习」换成「明早九点坐到桌前就先写第一行」，到点身体先动，脑子来不及纠结。意志力像手机电量，靠它撑不久；把决定提前做好，就省下了一大截力气。入口越清楚，越容易迈进去。给行动留一个清楚的入口，比反复给自己打气更管用。',
+          phy: '王夫之说，行里能长出知，光想长不出行。就像照着菜谱下锅，火开了才知咸淡；站在厨房外想一百遍，也学不会做饭。先走，道理会在脚下慢慢清楚。想得再多，也替不了脚下那一步。',
+          steps: ['写一句「如果明早九点坐到桌前，我就先写第一行」，时间地点写具体。句子越短越具体越好。', '前一晚把书、笔和电脑摆好，让坐下就能开始，不用四处找。把容易分心的东西收远一点。', '到点只做约定的第一小步，做完就给自己记一笔，不追加任务。做完不临时加码。']
+        }
+      }]
+    },
+    {
+      id: 'perfection',
+      label: '完美主义',
+      hint: '做不到完美就不敢开始',
+      tickets: [{
+        id: 'perfection-01',
+        title: '素瓷留痕',
+        glyph: '○ · 纹',
+        omen: '素瓷出窑，总带一道窑变。完整，不是没有痕迹。',
+        ps: { concept: '自我关怀', body: '对自己像对朋友说话。允许六十分交卷，比逼出一百分更能往前走。' },
+        ph: { school: '尼采', who: '', body: '不必成为无瑕的像，成为你能成为的人。' },
+        act: '试着把标准放到六十分，先交一版出去，也值得为自己鼓掌。',
+        detail: {
+          psy: '心理学里讲「自我关怀」：对自己说话，像对好朋友说话那样。朋友交了一版六十分的稿子，你会说「先交出去再看看」；换成自己，却骂了半天。比如你因为一点小瑕疵不敢交作业，可以问问自己：这句话，我会对朋友说吗？允许六十分交卷，人反而更能往前走，因为力气没有花在骂自己上。你不需要先变得完美，才配得到自己的好话。对自己松一点，力气才留得住。',
+          phy: '尼采说，不必成为一尊无瑕的雕像，成为你能成为的人就好。就像素瓷出窑，总带一道窑变，那不是残次，是它被火烧过的痕迹，也是它独一无二的地方。那些痕迹不是缺点，是你认真活过的证据。',
+          steps: ['写下现在的标准，把「必须满分」那一条划掉，看看剩下什么。看看哪些标准只是吓自己。', '给自己定一个六十分就能交的版本，今天先把它交出去。不等到完美再交。', '交完后对自己说一句鼓励的话，再记下一件已经做到的小事。哪怕只做到一件小事。']
+        }
+      }, {
+        id: 'perfection-02',
+        title: '毛边书页',
+        glyph: '▤ ·',
+        omen: '手工裁的纸，边缘总不齐，字却照样立得住。你怕的那点毛边，也许正是它像你的地方。',
+        ps: { concept: '全或无思维', body: '要么满分，要么废纸，是思维在偷懒。把标准拆成几项，允许其中一项只得七分。' },
+        ph: { school: '道家', who: '老子', body: '大成若缺，其用不弊。留一点不圆满，反而用得久。' },
+        act: '今天的目标可以只是「一版初稿」，写完就歇，不必再磨。',
+        detail: {
+          psy: '「全或无思维」是脑子在偷懒：要么满分，要么废纸，没有中间。可现实里的事大多能拆开看。比如一份汇报材料，你改到第十版还不敢发，其实只要内容清楚、按时交，就已经够用。把标准拆成几项，允许其中一项只拿七分，人就不容易被自己卡住，事情也能真的完成。先交出去，才有机会在反馈里变好；一直藏着，只会一直改不完。',
+          phy: '老子说「大成若缺，其用不弊」。手工裁的纸，边缘总不齐，字却照样立得住。就像手擀面切得歪歪扭扭，下锅一煮，味道一点不少。留一点不圆满，反而用得久。边缘不齐的纸，照样能写下一整页好字。',
+          steps: ['列出这件事的三个标准，比如清楚、按时、好看，只保留最重要的两个。别要求样样都满分。', '给今天设一个截止点，到点就发出当前版本，不再多改。发完先不打开修改。', '发出去后先不返工，等明天再看，往往发觉别人根本没盯着那点毛边。把省下的时间留给自己。']
+        }
+      }, {
+        id: 'perfection-03',
+        title: '月留八分',
+        glyph: '☾ 8',
+        omen: '月最满的那一夜，第二天就开始亏。八分的光，不刺眼，也照得久。',
+        ps: { concept: '冒名顶替感', body: '总觉得自己在冒充，不配站在这里。多数认真做事的人都偷偷这样想过，它不代表你在骗人。' },
+        ph: { school: '儒家', who: '孔子', body: '过犹不及。做得太满和做得不够，离中道一样远。' },
+        act: '不妨把一件做到八成的事就这样发出去，留两分给月亮。',
+        detail: {
+          psy: '总觉得自己在冒充、不配站在这里，这种体验叫「冒名顶替感」。很多认真做事的人都偷偷这样想过，它不代表你在骗人，只说明你对自己要求高。比如被夸做得好，心里马上想「他们只是没看见我的漏洞」。试着把「我还没全会」和「我不配」分开，它们不是一回事，前者是事实，后者是吓自己的话。你不需要先变得无懈可击，才配站在那个位置。把「我还没准备好」说成「我还在学」，心里会松一些。',
+          phy: '孔子讲「过犹不及」，做得太满和做得不够，离中道一样远。就像月亮留八分，不刺眼，也照得久；饭吃到八分饱，不撑着，也够香。留一点余地，日子才转得动。',
+          steps: ['写下最近一次觉得自己「不配」的时刻，越具体越好。比如被表扬时心里的第一反应。', '在下面写一件真实做到的事，作为反过来的证据。哪怕只是按时交了作业。', '挑一件已经做到八成的事，就这样发出去，留两分给月亮。发出去看看，天不会塌。']
+        }
+      }]
+    },
+    {
+      id: 'anxiety',
+      label: '焦虑与不确定',
+      hint: '心一直悬着，落不下来',
+      tickets: [{
+        id: 'anxiety-01',
+        title: '潮落知岸',
+        glyph: '〰 ↓',
+        omen: '潮水退下去，岸才显出来。你怕的不是浪，是不知道岸在哪。',
+        ps: { concept: '不确定性不耐受', body: '焦虑想让你现在就确定。可确定感，多半是行动之后才来的。' },
+        ph: { school: '克尔凯郭尔', who: '', body: '会慌，说明你面前有选择。焦虑是自由的眩晕。' },
+        act: '可以试着写下最坏的一种可能，再温柔地补一条小应对。',
+        detail: {
+          psy: '心理学把「必须马上知道结果」的紧迫感叫「不确定性不耐受」。焦虑会催你立刻确定，可确定感多半是行动之后才来的。比如等成绩、等面试通知时，一遍遍刷手机，越刷心越悬；不如把「等」换成做一件十分钟能完成的小事，手上有事，心就没那么空。焦虑不是要被消灭的敌人，它只是在提醒你：你在乎这件事。允许自己暂时不知道，也是一种本事。把心放回能做的那一小步上，悬着的感觉会慢慢落地。',
+          phy: '克尔凯郭尔说，焦虑是自由的眩晕。就像站在泳池边，脚不沾水，永远在猜水凉不凉；真下去了，才知道不过是这个温度。潮退了，岸自然会显出来，不用在岸上先把海量完。你不需要先看清整片海，才敢把脚伸进去。',
+          steps: ['写下最坏的一种可能，只写一句，不往下推演。别把最坏的事列成清单。', '在旁边补一条小而具体的应对办法，哪怕只是「找谁问一问」。办法越小越容易做到。', '圈出一件今天能控制的小事，去做十分钟，做完再回来。做完再决定下一步。']
+        }
+      }, {
+        id: 'anxiety-02',
+        title: '落笔分栏',
+        glyph: '≡ ↕',
+        omen: '把心里的担心摊到纸上，有一半会在灯下现出原形。此刻抽到这张，像递来一支笔。',
+        ps: { concept: '注意偏向', body: '焦虑的脑子会先扫到坏消息，这不是你想太多，是注意力被拽住了。写下来，才看得清哪条是真危险。' },
+        ph: { school: '斯多葛', who: '塞涅卡', body: '人受的苦，多半是想象出来的那部分。先分清事实与脑补。' },
+        act: '如果愿意，把担心的事分两栏：一栏写事实，一栏写脑补。',
+        detail: {
+          psy: '焦虑的时候，注意力会先扫向坏消息，这叫「注意偏向」。它不是你想太多，是注意力被拽住了。比如发消息对方没回，脑子立刻想「是不是我说错话了」，其实人家只是在开会。把担心写到纸上，分成事实和脑补两栏，才看得清哪条是真危险，哪条只是自己吓自己。写下来以后你会发现，真正需要处理的，常常只有一两件。脑子里的声音不等于真相，纸上的字才帮你看清。',
+          phy: '塞涅卡说过，人受的苦，多半是想象出来的那一部分。就像夜里听见怪声，越想越怕，开灯一看，原来只是风吹窗帘。先分清事实与想象，心就落回地面。把想象和事实分开，是给自己松绑的第一步。',
+          steps: ['拿一张纸分两栏，左边写事实，右边写脑补。中间画一条清楚的线。', '事实栏只写看见、听见的，比如「消息发出三小时没回」。只写看到和听到的。', '对脑补栏问一句「有证据吗」，再在下面补一条小应对。应对写一条就够。']
+        }
+      }, {
+        id: 'anxiety-03',
+        title: '风停之前',
+        glyph: '〰 ·',
+        omen: '雨最响的时候，别急着跑。站一会儿，它会自己小下去。',
+        ps: { concept: '回避循环', body: '躲开会立刻轻松，却会让下一次更怕。留在原地多待三分钟，警报会自己降下来。' },
+        ph: { school: '道家', who: '老子', body: '飘风不终朝，骤雨不终日。来得急的，也去得快。' },
+        act: '可以挑一件小小的怕事，陪它多待三分钟，不急着逃开。',
+        detail: {
+          psy: '躲开会立刻轻松，却会让下一次更怕，这叫「回避循环」。反过来，留在原地多待一会儿，身体的警报会自己降下来。比如不敢点开体检报告，越拖越吓人；先点开看一眼，三分钟后会发现，心跳慢慢平了，事情也没那么可怕。怕的情绪像浪，会涌上来，也会退下去，你不用一直站在浪里，只要别每次都掉头就跑。你不需要一次变得勇敢，只要这次没有马上逃开。每一次多待一会儿，都是在告诉身体：这关过得去。',
+          phy: '老子说「飘风不终朝，骤雨不终日」，来得急的，也去得快。就像夏天的雷阵雨，站在屋檐下等一会儿，雨自己就小了，不必从此不出门。雨不会一直下，你也不用一直绷着。',
+          steps: ['挑一件小小的怕事，写在纸上，比如点开一条没敢看的信息。小到有点可笑也没关系。', '设一个三分钟的计时，只待着，不逃开，也不逼自己勇敢。坐着或站着都可以。', '时间到就停，记下一句：我陪它待了三分钟，它没有吃掉我。结束后给自己记一功。']
+        }
+      }]
+    },
+    {
+      id: 'direction',
+      label: '迷茫与方向',
+      hint: '雾里看不清下一站在哪',
+      tickets: [{
+        id: 'direction-01',
+        title: '雾里看灯',
+        glyph: '☁ ✦',
+        omen: '雾里只看得到下一盏灯。看清它，再走一步。',
+        ps: { concept: '自我决定论', body: '方向感来自三件事：能自己选、能胜任、被人需要。从能选的那件小事开始。' },
+        ph: { school: '维特根斯坦', who: '', body: '别问人生总意义。看你这周怎么用时间，意义就在那里头。' },
+        act: '这周只定一件小事就好，五年后的答案可以慢慢来。',
+        detail: {
+          psy: '心理学发现，方向感常来自三件小事：能自己选、能胜任、被人需要。迷茫时别急着想清一辈子，先从能自己选的那件小事开始。比如不知道毕业做什么，越想越空；这周先自己选一件想做的小事，做完，脚下就多了一小块实地。方向不是坐在原地想出来的，是走着走着，回头看才认出来的。先选一件小事，做完它，你对自己会多一点信任。能自己选的感觉，比正确的答案更能让人往前走。',
+          phy: '维特根斯坦说，别问人生的总意义，看看你这周把时间花在哪里，意义就藏在那里头。就像雾里开车，看不清整条路，只看得清前面那盏灯，照着它往前开一段，下一盏就出现了。方向不是想全了才有的，是走着走着，脚下的路才连成线。',
+          steps: ['写下这周你能自己决定的三件小事，不必宏大，比如读一本书、跑一次步。越普通的小事越好。', '挑一件最想做的，今天就把它放进日程里。只挑一件，不贪多。', '做完记一句：这是我为自己选的。不评价做得好不好。']
+        }
+      }, {
+        id: 'direction-02',
+        title: '回望成图',
+        glyph: '↩ ✦',
+        omen: '这张签此刻落到你手里，是提醒：地图是走完才画出来的。看不清，不等于走错。',
+        ps: { concept: '可能自我', body: '迷茫时，脑子里住着好几个将来的你。把他们的名字写下来，听听谁的声音最大。' },
+        ph: { school: '克尔凯郭尔', who: '', body: '路只能向前走，却只能回头懂。回头看明白的，别拿去怪当时的自己。' },
+        act: '不妨写下三种想成为的人，各配一件这周做得到的小事。',
+        detail: {
+          psy: '迷茫的时候，脑子里像住了好几个「将来的你」，心理学叫「可能自我」。有的想安稳，有的想闯一闯，有的想多陪家人，它们吵起来，人就动不了。比如纠结工作还是考研，不妨把这三个声音分别写下来，各给一句话，看看谁的声音最大，谁只是被别人的期待放大的。看清了，选择就不再是一团乱麻。它们不是敌人，只是你心里不同的在意。把声音写出来，比在脑子里吵成一团好受得多。',
+          phy: '克尔凯郭尔说，路只能向前走，却只能回头懂。就像拼图，手里只有几块时看不出图案，先拼手边这几块，回头看，图才慢慢成形。别拿现在的明白，去怪当时的自己，那时你已经在尽力。回头看是为了看懂，不是为了责备。',
+          steps: ['写下三种想成为的人，每人只写一句话，比如「安稳的你」「想闯的你」。不用想太久，凭第一感觉写。', '各配一件这周做得到的小事，写具体。每件小事写小一点。', '挑一个最近最想试的，试一次，感受一下自己喜不喜欢。试过才知道喜不喜欢。']
+        }
+      }, {
+        id: 'direction-03',
+        title: '半步成路',
+        glyph: '⇢ ⋯',
+        omen: '路不是一次看清的。走稳眼前半步，下一步才肯现身。',
+        ps: { concept: '自我效能感', body: '方向感不是想出来的，是从做成的小事里攒出来的。先赢一件很小的，信心才有落脚处。' },
+        ph: { school: '儒家', who: '荀子', body: '不积跬步，无以至千里。千里之外没有路标，脚下这一步有。' },
+        act: '挑一件两周内做得完的小事，完成后在本子上给自己画个记号。',
+        detail: {
+          psy: '「自我效能感」不是天生的，是从一件件做成的小事里攒出来的。方向感也一样。觉得自己什么都不行的时候，先赢一件很小的：整理一次书桌、跑一次步、背十个单词。做过的事会留下证据，信心有了落脚处，下一步才敢迈出去。别小看这些小事，它们是在给你的「我能行」存钱。每完成一件，心里就多一句「原来我可以」。信心不是喊出来的，是一件一件做出来的。',
+          phy: '荀子说「不积跬步，无以至千里」。千里之外没有路标，脚下这一步有。就像走长楼梯，一直抬头看顶楼会腿软，只看下一级，一步一步也就上去了。别小看一小步，它会把下一步带出来。楼梯再长，也是一级一级走的。',
+          steps: ['挑一件两周内做得完的小事，写清楚做到什么算完成。小到不会失败的程度。', '把它拆成两三次能做完的小段，每次只做一段。一次只做其中一段。', '完成后在本子上画个记号，写一句「我做到了」，让这件事被自己看见。让这点进步看得见。']
+        }
+      }]
+    },
+    {
+      id: 'boundary',
+      label: '讨好与边界',
+      hint: '总把别人放在自己前面',
+      tickets: [{
+        id: 'boundary-01',
+        title: '半扇柴门',
+        glyph: '⌂ ─',
+        omen: '柴门半扇，风进得来，人进不来。边界不是墙，是门。',
+        ps: { concept: '边界设定', body: '拒绝不会让你失去关系。能说不的人，说是的时候才可信。' },
+        ph: { school: '马丁·布伯', who: '《我与你》', body: '把对方当我，不是工具。也别把自己当工具。' },
+        act: '这周可以试着对一件小事说「不」，只说这一句，不必解释。',
+        detail: {
+          psy: '很多人怕拒绝，是怕失去关系。可心理学发现，能说「不」的人，说「好」的时候才更可信。比如组里有人想让你把整份作业都做了，你委屈答应，回头又生闷气；换成「我这周只能做我这一部分」，关系反而更清楚。边界不是把门关死，是让门知道什么时候开，也让自己知道什么时候可以关。你不需要让所有人满意，才配被好好对待。一次温和的拒绝，往往比十次勉强的答应更诚实。关系经得起一句「不」，才更经得起长久。',
+          phy: '马丁·布伯在《我与你》里说，别把对方当工具，也别把自己当工具。就像半扇柴门，风进得来，人进来要敲门。你既在关系里，也还站在自己的院子里。门开着，是为了让想进的人进来，也让自己能透气。',
+          steps: ['挑一件这周其实不想答应的小事。不用挑最难的，从小的开始。', '写一句短短的拒绝：「这次我不了。」句子短一点反而清楚。', '发出去之后不解释、不补理由，也允许对方有一点点失望。不用反复解释理由。']
+        }
+      }, {
+        id: 'boundary-02',
+        title: '留白半日',
+        glyph: '◌ …',
+        omen: '不必当场把话说满。留半日空白，心意才听得清。',
+        ps: { concept: '讨好反应', body: '答应之前，先看看自己是不是在怕。讨好是过去学会的自保，不是你的本性。' },
+        ph: { school: '儒家', who: '孔子', body: '君子和而不同。和，不是样样点头；不同，也能坐在一张桌上。' },
+        act: '下次想马上答应时，可以先轻轻说一句「我想一下，晚点回你」。',
+        detail: {
+          psy: '答应之前，先看看自己是不是在怕，心理学把这叫「讨好反应」。讨好不是你的本性，是过去学会的一种自保：怕别人不高兴，怕被落下。比如室友总让你顺手带饭，你不想却立刻说好。下次先停三秒，问一句「我是乐意，还是害怕」，答案会清楚很多。留一点空白，不是冷淡，是把真心留到说得出的时候。留一点空白，不是耍心机，是让决定真的属于你。愿意等你的人，等得起这半小时。',
+          phy: '孔子讲「君子和而不同」。和，不是样样点头；不同，也能坐在一张桌上。就像点菜时说「我想想再点」，不是扫兴，是对自己的胃口认真。不必为了合群，把自己那一份口味藏起来。',
+          steps: ['想马上答应的时候，先停三秒，慢慢呼吸一次。不急着马上回答。', '轻轻说一句：「我想一下，晚点回你。」不用马上给答案。语气放软，意思放清楚。', '给自己留半小时，再凭自己的意愿答复，哪怕答案是不方便。哪怕最后说不方便，也没关系。']
+        }
+      }, {
+        id: 'boundary-03',
+        title: '评语是风',
+        glyph: '≋ ♢',
+        omen: '别人嘴里的话，是风过屋檐。进屋的那几句，才归你管。',
+        ps: { concept: '课题分离', body: '别人怎么想，是别人的课题；你怎么回应，是你的。分清了，别人的失望就不必你来扛。' },
+        ph: { school: '道家', who: '庄子', body: '举世誉之而不加劝，举世非之而不加沮。夸和贬是风，你是树。' },
+        act: '如果有一件不想做的小事，可以说声「这次不了」，不用补理由。',
+        detail: {
+          psy: '心理学里有个词叫「课题分离」：别人怎么想、怎么评价，是别人的课题；你怎么回应、要不要改，是你的课题。比如有人丢下一句「这点事都做不好」，你记了一整天，难受的是你，说的人早忘了。分清哪部分归你，别人的失望就不必你来扛。你只需要为自己的做法负责，不用为别人的情绪负责。你可以听见别人的话，但不必把每一句都搬进心里住下。把评价权拿回自己手里，你才有力气做下一件事。',
+          phy: '庄子说「举世誉之而不加劝，举世非之而不加沮」。夸和贬都是风，你是树。风过屋檐，进不进你的屋，由你决定。风再大，树根留在土里，树就还是树。夸你一句，你还是你；贬你一句，你也还是你。',
+          steps: ['听到评价时，先在心里分两栏：他的话，我的选择。两栏分开，不混在一起。', '只把具体的建议留下来，情绪化的评语让它随风过去。有用的留下，没用的放走。', '需要的话说一句「我听到了」，不急着辩解，也不急着认错。不用一整天反复回想。']
+        }
+      }]
+    },
+    {
+      id: 'loneliness',
+      label: '孤独与独处',
+      hint: '热闹散场以后的那一段路',
+      tickets: [{
+        id: 'loneliness-01',
+        title: '空谷回声',
+        glyph: '○ ⌇',
+        omen: '空谷先有回声，后有山。独处不是没人，是不用演。',
+        ps: { concept: '孤独与独处', body: '孤独是想要连接却没有，独处是主动待着。别把独处当病。' },
+        ph: { school: '海德格尔', who: '', body: '人总在关系里。但先能独处，才能真正与人共在。' },
+        act: '如果愿意，留半小时给自己，不带手机，安静坐一会儿。',
+        detail: {
+          psy: '孤独和独处不是一回事。孤独是想要连接却没有，独处是你主动选择待着。很多人把独处当成「没人要」，于是急着填满。比如周末没人约，一个人吃面，也可以吃得踏实。先能安安稳稳陪自己一会儿，再去找人，心里会更有底。独处练的是一种本事：不靠热闹，也能和自己待得住。独处不是被世界落下，是你给自己留的一小块地方。能安心和自己待着的人，和人相处时也更松弛。',
+          phy: '海德格尔说，人总在关系里，但先能独处，才能真正与人共在。就像拥有一间自己的房间，把它收拾舒服了，才有力气请别人进来坐坐。一个人的时候也能把日子过稳，见到人时才不会慌着抓。',
+          steps: ['留半小时给自己，不带手机，或者把手机调成静音放远一点。哪怕只有十五分钟也行。', '泡一杯茶，或者只是坐着，听听窗外和屋里的动静。不刷手机，也不听播客。', '结束后写一句：独处时，我听见了什么，不用写得深刻。写不写记录都可以。']
+        }
+      }, {
+        id: 'loneliness-02',
+        title: '窗前留灯',
+        glyph: '✦ ⌂',
+        omen: '夜里留一盏灯，不为等谁，只为知道自己有门。有人来，也坐得下。',
+        ps: { concept: '社会连接', body: '孤独不等于没人陪，是觉得没人真正看见。先找一个还信得过的人，说一句真话。' },
+        ph: { school: '亚里士多德', who: '《尼各马可伦理学》', body: '朋友是另一个自己。有些话不用全咽下去，可以分一半给他。' },
+        act: '想起谁，就发一句具体的问候过去，不必寒暄，对方会懂。',
+        detail: {
+          psy: '孤独不等于没人陪，有时候是觉得没人真正看见你。群里聊得再热闹，如果全是场面话，心里照样空。心理学发现，被看见的感觉来自真实的表达。比如你今天很累，可以对一个信得过的人说一句「我今天有点撑不住」，比发十个表情包更管用。关系不是靠数量撑起来的，是靠几句真话慢慢连上的。被看见不靠热闹，靠有人知道你今天真实的样子。',
+          phy: '亚里士多德说，朋友是另一个自己。有些话不用全咽下去，可以分一半给他。就像夜里给自己留一盏灯，不为等谁，只为知道这屋子有人住着；灯亮着，心就有着落。不用等到很熟，才敢说一句真话；关系常常是从一句真话开始的。',
+          steps: ['想一个你信得过、也想得起的人。不用挑最亲密的那一个。', '发一句具体的问候过去，不寒暄，不铺垫，比如「今天想起你了」。不要群发，只发给一个人。', '如果对方回应，就说一句今天真实的感受，哪怕只有一句。发完就放下手机，不盯着回复。']
+        }
+      }, {
+        id: 'loneliness-03',
+        title: '次第取暖',
+        glyph: '♧ ⟷',
+        omen: '冬夜围炉，没人一步就找到刚好的距离。靠近一点，退一点，都算数。',
+        ps: { concept: '社会疼痛', body: '被落下的疼，和身体疼走的是同一套神经。疼是真的，但它不证明你不值得。' },
+        ph: { school: '叔本华', who: '', body: '刺猬靠太近会扎，离太远会冷。舒服的距离，是慢慢试出来的。' },
+        act: '可以约一个人并肩做件小事：散步、做饭，或看场电影。',
+        detail: {
+          psy: '被落下的那种疼，和身体疼走的是同一套神经，所以它是真疼，不是玻璃心。比如看见别人聚会的照片没有你，心口一紧，这很正常。疼是真的，但它不证明你不值得，只说明你想靠近人。靠近的距离，可以慢慢试：走近一点，退一点，都算数，不必一次就交出全部。靠得近一点，冷了就再靠一点；被扎到，就退半步，都不是失败。你在找一个不扎人也不挨冻的位置，这很正常。',
+          phy: '叔本华讲过刺猬取暖：靠太近会扎，离太远会冷，舒服的距离是试出来的。就像刚认识的新同桌，从借一块橡皮开始，慢慢知道能聊到哪一步。没有一开始就刚好的距离，舒服是两个人慢慢让出来的。',
+          steps: ['约一个人做件并肩的小事：散步、做饭，或者看场电影。选一个你待着舒服的人。', '把时长定得轻一点，两小时以内，不逼自己聊很深的话题。不用急着交心。', '结束后记一句：今天和谁待在一起，感觉怎么样，下次还想不想约。下次就知道约谁、约多久。']
+        }
+      }]
+    },
+    {
+      id: 'failure',
+      label: '失败与自我价值',
+      hint: '一次没成，就怀疑整个人',
+      tickets: [{
+        id: 'failure-01',
+        title: '断弦续音',
+        glyph: '♩ ─',
+        omen: '弦断一截，余下的还能响。你不是那一下破音，是整首曲子。',
+        ps: { concept: '成长型思维', body: '把失败归到做法上，别归到自己这个人。做法可以改。' },
+        ph: { school: '斯多葛', who: '马可·奥勒留', body: '堵住路的那块石头，抬脚时就成了路。' },
+        act: '试着写下这次没成的三个做法，挑一个顺手的，下次轻轻改一改。',
+        detail: {
+          psy: '心理学把「失败说明我不行」换成「这次方法不太对」，叫成长型思维。比如考试没考好，如果说「我真笨」，就什么都改不了；如果说「这类题我方法没找对」，就还有下一步。把失败归到做法上，别归到自己这个人，做法是可以改的。能力不是一块固定的石头，是一件件练出来的手艺。你不是失败本身，你是一个正在学的人。把「我不行」改成「我还没学会」，路就还在。',
+          phy: '斯多葛派的马可·奥勒留说，堵住路的那块石头，抬脚时就成了路。就像琴弦断了一截，剩下的还能响。你不是那一下破音，你是整首曲子。曲子还在，换个弦，接着弹。',
+          steps: ['写下这次没成的三个具体做法，不写「我真差」这类评价自己的词。每条只写一句话。', '挑一个最顺手的，改成下次能做的小动作，比如「先列提纲再动笔」。越具体，越知道怎么改。', '下次做之前看一眼这条，做完给自己记一笔，不管结果如何。做到了也算一次练习。']
+        }
+      }, {
+        id: 'failure-02',
+        title: '落石成阶',
+        glyph: '⛰ →',
+        omen: '落下来的石头，未必只用来绊脚。蹲下看看，也够垒一级台阶。',
+        ps: { concept: '归因风格', body: '一次没成，别急着说「我总是这样」。把原因写成暂时的、具体的、能改的，人才不会一起塌。' },
+        ph: { school: '《周易》', who: '', body: '无平不陂，无往不复。低谷只是地形，不是判决。' },
+        act: '可以写一页温和的复盘：哪一步能改，哪一步只是运气。',
+        detail: {
+          psy: '一次没成，就急着说「我总是这样」「我永远不行」，这叫「归因风格」太绝对。把原因写成暂时的、具体的、能改的，人才不会跟着一起塌。比如面试没过，与其说「我能力不行」，不如说「这次准备时间不够，有点紧张」，后者能帮你找办法。事情是一次，你是一整个人，别让一次结果替你下结论。把一次考试、一次面试，还原成一次具体的事，它就没那么重了。原因说得越具体，心就越有着落。',
+          phy: '《周易》里说「无平不陂，无往不复」。低谷只是地形，不是判决。就像走山路，总有下坡的一段，但下坡不是山的全部，也不是你的全部。上坡下坡都是路，不必把一段下坡当成整座山。',
+          steps: ['写一页复盘，只写发生了什么，不写「我真差」这类话。像写给朋友看那样写。', '标出哪一步能改，哪一步只是运气，分开看。用两种颜色标出来。', '挑一条能改的，写成下次的一个小尝试，越具体越好。不用一次改完所有。']
+        }
+      }, {
+        id: 'failure-03',
+        title: '多系几处',
+        glyph: '⛵ ∿',
+        omen: '把船系在一根桩上，风浪一来就怕。多系几处，心就宽。',
+        ps: { concept: '自我价值条件化', body: '把价值全押在成绩上，一次失手就像整个人塌了。多放几个篮子，价值才稳。' },
+        ph: { school: '道家', who: '庄子', body: '物物而不物于物。用一件事，别让一件事用你。' },
+        act: '不妨写下三件与成绩无关、却依然真实的、关于你的小事。',
+        detail: {
+          psy: '如果把自我价值全押在成绩上，一次失手就像整个人都塌了，这叫「自我价值条件化」。多放几个篮子，价值才稳。比如绩点掉了一点，你还有会照顾朋友、会做饭、会修图这些真实的部分。成绩只是一件事，不是你的全部。把价值分开放，任何一只篮子翻了，你都还站得住。你不是一张成绩单，你是一整个正在生活的人。把价值多放几个地方，风来了才不容易被吹倒。',
+          phy: '庄子说「物物而不物于物」：你可以用一件事，别让一件事反过来用你。就像船多系几处缆绳，风浪来时才不至于一松全散。东西是拿来用的，不是拿来压你的。船多系几根绳，才敢往远一点的水面走。',
+          steps: ['写下三件与成绩无关、但真实关于你的事，比如「我会安慰人」。写到三件就停，别硬凑。', '每件后面补一句：这说明我拥有什么。写小事就好，不用谦虚。', '挑一件这周再做一次，给自己的价值添一点新证据。十分钟也算数，做完告诉自己这也算。']
+        }
+      }]
+    },
+    {
+      id: 'comparison',
+      label: '比较与嫉妒',
+      hint: '越看别人，越看不清自己',
+      tickets: [{
+        id: 'comparison-01',
+        title: '各开各花',
+        glyph: '✿ ✿',
+        omen: '花期不同，不必同开。你盯着的那株，开得也累。',
+        ps: { concept: '社会比较', body: '向上比较像喝水，解渴也淹人。看别人一次可以，盯久了会忘了自己。' },
+        ph: { school: '庄子', who: '《人间世》', body: '被砍的是直树，活下来的是歪脖树。别急着证明自己有用。' },
+        act: '可以给那个总让你眼热的账号放一周假，看看心里会不会松一点。',
+        detail: {
+          psy: '看别人容易，看自己难，这叫「社会比较」。向上看能给人动力，可盯久了，容易忘了自己的路。比如刷到同学拿奖、朋友上岸，越刷越焦虑，放下手机反而不安。你可以看，但不必一直看；把眼睛收回来，今天该做的那件小事还在等你。别人的进度条，量不出你的路走了多远。你不是落后，只是走在另一张地图上。别人的高光只截了一秒，你的日子却是一整天。',
+          phy: '庄子讲过，直树常被先砍，歪脖树反而活下来，不必急着证明自己有用。花的花期不同，不必同一天开。你盯着的那株开得热闹，也许正开得很累。花开有早有晚，不等于晚开的那朵不香。盯着别人的园子，会荒了自己的地。',
+          steps: ['找出最让你眼热的那个账号或那个人。只挑最眼热的那一个。', '给它设一周静音或免打扰，不用删除，只是不主动看。眼不见心不烦，不用全部取关。', '把省下的那点时间，拿去做一件自己的小事，做完记一笔。做一件十分钟就能起步的小事。']
+        }
+      }, {
+        id: 'comparison-02',
+        title: '指针所指',
+        glyph: '✦ ↖',
+        omen: '看见别人发光，不代表你的灯灭了。借那束光，照照自己想去的地方。',
+        ps: { concept: '嫉妒的信号', body: '嫉妒不丢人，它像指针，指向你在意却还没得到的东西。看清它指哪，再决定要不要追。' },
+        ph: { school: '道家', who: '老子', body: '知人者智，自知者明。眼睛收回来，路才在脚下。' },
+        act: '不妨写下最近一次嫉妒，只问一句：我真正想要的是什么？',
+        detail: {
+          psy: '嫉妒不丢人，它像一枚指针，指向你在意却还没得到的东西。比如看到朋友晒录取、晒旅行，心里发酸，先别骂自己小气。问一句：我羡慕的是他的结果，还是他那种自由？看清它指的方向，再决定要不要追。嫉妒不是坏情绪，它是被你忽略已久的愿望，换了个不太好听的方式在说话。它想告诉你：你心里还有想要的东西，只是暂时还没拿到。看见它，比骂自己一顿有用。',
+          phy: '老子说「知人者智，自知者明」。别人的光是一面镜子，不是一张判决书。就像看见别人点了灯，你可以借那点光，照照自己脚下想去的地方，而不是盯着灯发呆。把眼睛收回来，路才在脚下。借光可以，别把别人的灯当成自己的太阳。',
+          steps: ['写下最近一次让你嫉妒的事，不用修饰。写最真实的那一次。', '补一句：我真正想要的，其实是……不用修饰，想到什么写什么。', '写一件这周就能朝它靠近一点的小事，比如搜一次资料、问一个人。小到今天就能做，比如搜一次招生简章。']
+        }
+      }, {
+        id: 'comparison-03',
+        title: '宠辱不惊',
+        glyph: '◉ ·',
+        omen: '夸和贬都会过。你站着不动，它们就只是路过。',
+        ps: { concept: '聚光灯效应', body: '别人没你以为的那么盯着你。头顶那束灯，开关多半在你自己手里。' },
+        ph: { school: '道家', who: '老子', body: '宠辱若惊，是把评价权交了出去。接住夸，也接住贬，脚不离地。' },
+        act: '可以悄悄做一件可能被人看见的小事，先不预告，只做就好。',
+        detail: {
+          psy: '「聚光灯效应」说的是：别人没你以为的那么盯着你。比如上课说错一句话，你觉得全班都记了一整天，其实大家下一秒就在想自己的事了。头顶那束灯，开关多半在你自己手里；把手电筒放下，路反而看得更清楚。别人怎么看你，大多只是你脑子里替他配的音。你不是舞台中央的演员，台下的人也在忙自己的台词。把注意力从「他们怎么看我」挪回「我要做什么」，人就轻了。',
+          phy: '老子说「宠辱若惊」，是把评价自己的权力交了出去。夸和贬都会过，你站着不动，它们就只是路过。像风过屋檐，屋檐不追着风跑。夸和贬都像天气，会变，你不是天气。站得稳，不是因为没人评价，而是你不再跟着评价摇晃。',
+          steps: ['挑一件你一直想做、又可能被人看见的小事。不用先告诉别人。', '先不预告、不解释，悄悄去做，做完再说。哪怕有点紧张也去做。', '做完记下「我做到了」，不急着查有几个人点赞。做完不用复盘别人怎么想。']
+        }
+      }]
+    },
+    {
+      id: 'rumination',
+      label: '情绪内耗',
+      hint: '脑子停不下来，越想越沉',
+      tickets: [{
+        id: 'rumination-01',
+        title: '水止照影',
+        glyph: '~ ◉',
+        omen: '水浑了先别搅。静下来，才照得见你的脸。',
+        ps: { concept: '情绪粒度', body: '内耗多半不是想得多，是说不清。给情绪起个准名字，它会小一号。' },
+        ph: { school: '斯多葛', who: '爱比克泰德', body: '让你难受的不是事，是你对事的解释。解释可以换。' },
+        act: '试着把此刻的情绪写成一个准词，再轻轻补一句为什么。',
+        detail: {
+          psy: '内耗很多时候不是想得太多，而是说不清自己在难受什么。心理学把这叫「情绪粒度」：给情绪起一个更准的名字，它就会小一号。比如心里堵得慌，只说「我难受」，越说越糊；换成「我有点委屈，也有点怕被丢下」，心里就明白多了。情绪像一团缠住的线，先找到线头，才理得开。叫得出名字的情绪，就不那么像一团黑雾。说清楚的那一刻，内耗就已经少了一截。',
+          phy: '斯多葛派的爱比克泰德说，让你难受的往往不是事本身，而是你对这件事的解释。就像给天气起名字，说出「这是一阵雨」，反而知道它终会停。解释换一个说法，心里的天气也会跟着变。雨还是那场雨，但你知道它会停。',
+          steps: ['写下此刻最准的一个情绪词，比如委屈、发怵、不甘心。越贴切越好，不用文雅。', '补一句「因为……」，把来由写出来，不用写长。不评判自己，只写原因。', '对自己说一句：原来我是在为这件事难受，不急着赶它走。像跟朋友说话那样轻。']
+        }
+      }, {
+        id: 'rumination-02',
+        title: '念头是客',
+        glyph: '☁ ·',
+        omen: '念头像来客，敲完门还会走。不必每位都请进屋喝茶。',
+        ps: { concept: '认知解离', body: '脑子里那句话很响，不等于它是真的。在前面加一句「我注意到我在想」，距离就出来了。' },
+        ph: { school: '苏轼', who: '《题西林壁》', body: '不识庐山真面目，只缘身在此山中。退一步，念头就不是你的全部。' },
+        act: '可以把最烦的念头改写成「我注意到我在想……」，轻轻读上三遍。',
+        detail: {
+          psy: '脑子里那句话很响，不等于它是真的。心理学有个方法叫「认知解离」：在前面加一句「我注意到我在想……」，你和念头之间就拉开了距离。比如睡前反复想「明天汇报要砸」，越压越响；换成「我注意到我在想汇报会砸」，就像在看字幕，不被卷进去。念头是念头，你是你，中间隔着这一句话。你不需要相信每一句脑子里的话，也不必把它们赶尽杀绝。多出这一句，你就有了一点转身的空间。',
+          phy: '苏轼写「不识庐山真面目，只缘身在此山中」。退一步，念头就不是你的全部。念头像来客，敲完门还会走，不必每位都请进屋喝茶。站在山外看山，山就只是一座山。念头会来，也会走，你只负责看它路过。',
+          steps: ['写下最烦的那句念头，原样写，不改漂亮。越原样越好，别改漂亮。', '在前面加上「我注意到我在想……」。慢慢写，不着急。', '轻轻读上三遍，不跟它辩论，也不急着反驳或证明。读完继续做手边的事。']
+        }
+      }, {
+        id: 'rumination-03',
+        title: '忧思入匣',
+        glyph: '◷ ·',
+        omen: '把散在各处的担忧收进一只匣子。到点才开，过点就合。',
+        ps: { concept: '担心时段', body: '让担心只在一个固定时段发生，其他时候先记下、晚点想。脑子也需要下班。' },
+        ph: { school: '道家', who: '庄子', body: '吾生也有涯，而知也无涯。拿有限的气力追无边的念头，会累垮。' },
+        act: '不妨在日历上留十五分钟「专门担心」的时间，今天就温柔地试一试。',
+        detail: {
+          psy: '担心像没关紧的水龙头，滴滴答答占满一整天。心理学建议给担心留一个固定时段：白天冒出的担忧先记下来，到点再想，过点就合上。比如工作时总跳进「万一搞砸」，先写在便签上「晚上七点想」，当下就能回到手上的事。不是让你不想，是让担心有个自己的座位，不抢全场的戏。担心被放进固定的时间，就不会到处乱跑。你不是不管它，只是换个时间认真管。',
+          phy: '庄子说「吾生也有涯，而知也无涯」。拿有限的气力去追无边的念头，会把自己累垮。就像把散落各处的账单收进一只匣子，到点才打开，过点就合上。把力气留给今天做得到的事，才不算亏待自己。念头再多，一天也只有二十四小时。',
+          steps: ['在日历上留出十五分钟「专门担心」的时间，定个闹钟。比如定在晚上七点。', '白天冒出的担心先写在便签上，不立刻跟着想。写完就放下，不立刻处理。', '到点打开便签想完，过点就合上，起身去做点别的。到点合上，不追加新的担心。']
+        }
+      }]
+    },
+    {
+      id: 'choice',
+      label: '选择与后悔',
+      hint: '站在岔口，怕选错',
+      tickets: [{
+        id: 'choice-01',
+        title: '岔口无返',
+        glyph: 'Y ─',
+        omen: '岔口不回头。选了这条路，就别一直望另一条。',
+        ps: { concept: '选择过载', body: '选项太多会让人选不动。先挑一个够好的，别追最好的。' },
+        ph: { school: '萨特', who: '', body: '后悔是想把选择推给过去。可自由还在你手上。' },
+        act: '两个选项里，挑一个够好的就很好，定下来，不必再回头搜。',
+        detail: {
+          psy: '选项一多，人反而选不动，这叫「选择过载」。总想挑到最好的，结果一直停在原地。比如买一副耳机对比二十款，越看越不会买；不如先定三个最在意的条件，符合了，就挑一个够好的。够好，常常比最好更让人安心，因为日子不是靠一个完美选择过下去的，是靠选了以后好好过。选得慢不代表你慎重，有时只是被选项拖住了。够好的选择，认真过下去，也会变成好选择。',
+          phy: '萨特说，后悔是想把选择推给过去，可自由还在你手上。就像站在岔口，没有哪条路天生是对的，你选定一条，把它走成对的。路是走出来的，不是选出来的。没有哪条路一开始就写着「正确」，你走进去，它才慢慢像样。',
+          steps: ['给两个选项各写三个最重要的条件，写完就停。不写第十个条件。', '给今天的决定设一个截止时间，到点就定，不再拖。到点就拍板。', '选定后写下理由，接下来一周不再回头搜对比。把省下的心思用在过日子上。']
+        }
+      }, {
+        id: 'choice-02',
+        title: '十年回望',
+        glyph: '↩ ◷',
+        omen: '把眼光放到十年后回看今天。哪条路，让你少一点「要是当初」。',
+        ps: { concept: '反事实思维', body: '短时间里，做了的更让人后悔；拉长看，没做的才更磨人。选那条十年后遗憾更少的。' },
+        ph: { school: '克尔凯郭尔', who: '《非此即彼》', body: '不选择本身也是一种选择——选了让日子替你做主。' },
+        act: '可以轻轻问自己：十年后，我更可能后悔做了，还是没做？',
+        detail: {
+          psy: '心理学发现，短时间里，做了的事更容易让人后悔；可把时间拉长，没做的事才更磨人。比如毕业时想去做喜欢的事，又怕失败；十年后回头看，更可能遗憾的是「当时没试」。把眼光放到十年后，答案会清楚一些。眼前那点怕，放到十年的时间里看，常常只是一小团影子。你怕的不是选错，是怕将来那个自己怪你。可十年后的你，更可能感谢当时敢试的自己。',
+          phy: '克尔凯郭尔在《非此即彼》里说，不选择本身也是一种选择，只是让日子替你做主。就像把方向盘交出去，车也照样在开，只是不知道开到哪。选择不是一次性判卷，后面的日子还可以接着写。别让今天的怕，替十年后的你关上门。',
+          steps: ['把两个选项各写一行，不必写满整页。看清两个选项就好。', '闭上眼想十年后的自己，会怎么评价这两个选择，各会说什么。各想一分钟，不纠结细节。', '选遗憾更少的那个，只写下下一步要做的一件小事。不用写五年计划。']
+        }
+      }, {
+        id: 'choice-03',
+        title: '落日之后',
+        glyph: '☀ → ✦',
+        omen: '太阳落了就落了。一直朝西看，会错过晚霞和星。',
+        ps: { concept: '沉没成本', body: '已经花掉的时间，不该替明天的你投票。只看从今天起，哪边更值。' },
+        ph: { school: '泰戈尔', who: '《飞鸟集》', body: '为失去太阳而流泪，也会错过群星。' },
+        act: '把「已经投入多少」写在纸上折起来，只问往后的日子值不值得。',
+        detail: {
+          psy: '已经花掉的时间、钱和心力，不该替明天的你投票，这叫「沉没成本」。比如一段拖了很久的关系、一个学得很痛苦的方向，你舍不得，常常只是因为「都这么久了」。可明天要不要继续，只看从今天起，哪边更值得。过去的投入收不回来，但未来的日子还归你安排。你舍不得的，常常不是那个人那件事，是已经付出的自己。看清这一点，选择就没那么像背叛过去。过去的你已经尽力，往后的日子还归你。',
+          phy: '泰戈尔说，为失去太阳而流泪，也会错过群星。就像看了一场不好看的电影，不必因为票钱已经花了，就硬坐到散场。太阳落了，晚霞和星还在前面。不必为了对得起过去，把明天也搭进去。',
+          steps: ['把「已经投入多少」写在纸上，折起来先不看。写完就折起来，不用给别人看。', '另起一页，只写往后一年哪种选择更值得。只写今天以后的账。', '问自己：如果今天才第一次选，我会选哪边？答案过几天会更清楚。']
+        }
+      }]
+    },
+    {
+      id: 'attachment',
+      label: '执念与放下',
+      hint: '攥了很久，手都疼了',
+      tickets: [{
+        id: 'attachment-01',
+        title: '松手见风',
+        glyph: '∘',
+        omen: '攥紧的手，什么也接不住。松开，风才过指缝。',
+        ps: { concept: '反刍思维', body: '反复想同一件事，不等于想通了。可能只是原地转圈。' },
+        ph: { school: '佛学', who: '无常', body: '会变的东西才抓不住。抓不住，不是你的错。' },
+        act: '可以把想对它说的话写满一页纸，写完合上，寄不寄出都由你。',
+        detail: {
+          psy: '反复想同一件事，不等于想通了，有时只是「反刍思维」在原地转圈。比如分开以后一遍遍回放聊天记录，想「我要是没说那句话就好了」，越想越累，日子还停在原地。看见自己在转圈，本身就是走出来的第一步。想不通的时候，不必再逼自己想，先让手和脚动起来。想得越多，并不代表越在乎，有时只是脑子卡在了同一个画面。你不需要靠反复想，来证明自己认真爱过。把注意力挪开一会儿，不是背叛。',
+          phy: '佛学讲无常：会变的东西才抓不住，抓不住不是你的错。就像攥紧的拳头，什么也接不住；手松开一点，风才过得去。松开不是认输，是把手留给自己用。风会过去，手还要拿别的东西。',
+          steps: ['把想对它说的话写满一页纸，不用管字好不好看。想到哪写到哪，不用整理。', '写完合上，不寄出，也不必给谁看。也不用烧掉或撕掉。', '起身洗把脸，或者出门走十分钟，让身体带着心换个地方。让身体先离开原地。']
+        }
+      }, {
+        id: 'attachment-02',
+        title: '让开半步',
+        glyph: '⇥ ∘',
+        omen: '别在门口和它推搡，越推它越要进。让开半步，它自己会走。',
+        ps: { concept: '体验性回避', body: '越想赶走的念头，越会在门口徘徊。允许它待一会儿，它反而松手。' },
+        ph: { school: '道家', who: '老子', body: '为者败之，执者失之。攥得太紧，反而留不住。' },
+        act: '下次想起那件事，不用赶它走，陪自己数三次呼吸，再回到手上。',
+        detail: {
+          psy: '越想赶走的念头，越会在门口徘徊，这叫「体验性回避」。反过来，允许它待一会儿，它反而松了手。比如失眠时越逼自己睡越清醒；不如想「那你就陪我躺会儿」，不跟它较劲，困意反倒慢慢回来。念头像弹簧，你越用力压，它弹得越高；手松开，它自己就落下去了。你不用喜欢那个念头，只需要不跟它打架。你越允许它待着，它越没必要赖着不走。跟它较劲最耗力气，松开手反而省力。',
+          phy: '老子说「为者败之，执者失之」。攥得太紧，反而留不住。就像在门口和它推搡，越推它越要进；让开半步，它自己会走。退半步不是认输，是给彼此留条路。门让开一点，风反而自己停了。',
+          steps: ['下次想起那件事时，先不赶它走，也不跟着它跑。不赶它，也不压它。', '陪自己数三次呼吸，只是数，吸气、呼气，不评价。走神了就回来重新数。', '然后把注意力放回手上的事，做满五分钟，再回头看它还在不在。不急着看它走没走。']
+        }
+      }, {
+        id: 'attachment-03',
+        title: '相忘江湖',
+        glyph: '∿ ~',
+        omen: '水浅了，鱼才挤在一起。不是谁不好，是这片水养不动了。',
+        ps: { concept: '损失厌恶', body: '放弃会疼，是大脑把「失去」放大了。让你难过的，有一部分只是损失厌恶，不全是它有多好。' },
+        ph: { school: '道家', who: '庄子', body: '相濡以沫，不如相忘于江湖。困在浅滩互相吐沫，不如各自回到江海。' },
+        act: '可以写两栏：它给过你什么，又拿走了什么。看着字，慢慢说。',
+        detail: {
+          psy: '放弃会疼，是大脑天生把「失去」放大了，这叫「损失厌恶」。让你难过的，有一部分只是舍不得，不全是它有多好。比如一段早就不甜的关系、一个一直在空耗的社团，你退不掉，常常是因为「都这么多年了」。看清这一点，心里会松一点，也更能分清是舍不得，还是真的还想要。你不是放不下它，是放不下那些已经花掉的日子。承认它曾经好过，不等于你要一直留在原地。',
+          phy: '庄子说「相濡以沫，不如相忘于江湖」。水浅了，鱼才挤在一起互相吐沫。不是谁不好，是这片水已经养不动了；各自回到江海，才是活路。水浅了不必硬挤，换一片水，鱼才游得开。各自游远一点，不是无情，是给彼此活路。',
+          steps: ['写两栏：它给过你什么，又拿走了什么。两边各写三行就够。', '看着这些字，两边各慢慢读一遍。不急着马上下结论。', '读完不急着今天决定，先允许自己看清楚，答案可以过几天再选。把答案交给时间。']
+        }
+      }]
+    },
+    {
+      id: 'burnout',
+      label: '倦怠与意义',
+      hint: '提不起劲，觉得什么都没意思',
+      tickets: [{
+        id: 'burnout-01',
+        title: '推石上山',
+        glyph: '△ ↗',
+        omen: '石头滚下去，明天还要推。可推的那一刻，山在你脚下。',
+        ps: { concept: '意义疗法', body: '意义不靠想出来，靠做出来。小事里也能有。' },
+        ph: { school: '加缪', who: '《西西弗斯神话》', body: '推石头的荒诞人，认了结局，反而自由。' },
+        act: '如果有力气，找一件今天能帮到别人的小事，轻轻做掉就好。',
+        detail: {
+          psy: '意义感常常不是想出来的，是做出来的，这是「意义疗法」的观察。觉得日子没意思时，越躺着想越空；反而是一件很小的、对别人有点用的事，把心里那盏灯重新点亮。比如帮邻居拿个快递、给家人做顿饭，做完会觉得自己和世界还有连接。人不是先想明白才有力气，是做了点有用的事，才慢慢想明白。你不需要先找到宏大意义，才配好好过日子。小小的有用感，会慢慢把人从空里拉回来。',
+          phy: '加缪写推石头的西西弗斯：认了结局，反而自由。石头滚下去，明天还要推，可推的那一刻，山就在他脚下。就像每天给花浇水，浇水的时候，花是活的。推石头的手感，本身就是活着的证据。石头很重，但那一刻，你也在。',
+          steps: ['今天找一件能帮到别人的小事，越小越好。不用发朋友圈。', '做的时候留意一下对方的反应，哪怕只是一个笑、一句谢谢。不用期待对方回报。', '睡前记一句：今天我让什么变好了一点点。一句就够，不写长篇。']
+        }
+      }, {
+        id: 'burnout-02',
+        title: '熄灯歇夜',
+        glyph: '◐ ·',
+        omen: '灯油烧到底，不是坏了，是该添了。先别骂自己，先添油。',
+        ps: { concept: '职业倦怠', body: '倦怠不是懒，是耗竭后的自我保护：心累、变冷、觉得自己没用。这是电量问题，不是道德问题。' },
+        ph: { school: '马克思', who: '《1844年经济学哲学手稿》', body: '劳动只剩换钱，人就和自己做出来的东西失联。找回一点「这是我做的」，哪怕很小。' },
+        act: '写下一件今天最耗电的事，今晚试着把它推后，或减去一半。',
+        detail: {
+          psy: '倦怠不是懒，是长期消耗后的自我保护：心累、变冷、觉得自己没用。这是电量问题，不是道德问题。比如早上起不来、什么都不想做，还骂自己废；其实你只是电量见红了。这时候先充电，比继续逼自己跑更快。人累到一定程度，连「休息」都要先允许自己，才歇得下来。你不是变差了，是撑得太久了。休息不是奖励，是继续生活的基本需要。今晚少做一件事，天不会塌。',
+          phy: '马克思说，劳动如果只剩换钱，人就和自己做出来的东西失联了。找回一点「这是我做的」，哪怕很小。就像灯油烧到底，不是灯坏了，是该添油了。油可以再添，人也可以先停下来。灯灭一会儿，是为了下一次还能亮。',
+          steps: ['写下一件今天最耗电的事，只写一件。写下来就好，不打分。', '今晚把它推后，或者只做一半，剩下的明天再说。推到明天并不可耻。', '给自己留一件不产出、只充电的小事，比如早睡、洗个热水澡。这件事不设任何目标。']
+        }
+      }, {
+        id: 'burnout-03',
+        title: '重铺一席',
+        glyph: '▦ ↻',
+        omen: '旧桌子挪一寸，光就照进来了。先别掀桌，挪挪看。',
+        ps: { concept: '工作重塑', body: '别急着辞职。先改一小块：换种做法、换个人协作、给这事找个新说法。意义常常是改出来的。' },
+        ph: { school: '汉娜·阿伦特', who: '《人的境况》', body: '只为活下去而重复，会把人熬空。留一点能留下痕迹的事，或与人一起开始的事。' },
+        act: '挑一件今天不得不做的事，换种做法，或拉上一个人一起，会轻一点。',
+        detail: {
+          psy: '不用急着辞职，先改一小块也能让人缓过来，这叫「工作重塑」：换种做法、换个人协作、给这件事找个新说法。比如很讨厌小组汇报，换个分工、换个讲法，可能就没那么难熬。意义常常不是找到的，是改出来的。你改不了整份工作，但可以先动其中一小块，看看它会不会松动。你不是非辞职不可，也不是只能硬熬，中间还有一小块能动的地方。改动很小，但它会让你觉得这件事还有你的一点主意。',
+          phy: '汉娜·阿伦特说，只为活下去而重复，会把人熬空；要留一点能留下痕迹的事，或与人一起开始的事。就像旧桌子挪一寸，光就照进来了，先别掀桌。不用掀桌，先把桌上那盏灯挪到能照见你的地方。一点新意，就能让重复的日子透口气。',
+          steps: ['挑一件今天不得不做的事。挑最不费心的一件。', '选一个改法：换顺序、换做法，或拉一个人一起做。只改一处，别一次全改。', '做完记一句：哪一点比上次轻了一些。记下来，下次照着做。']
+        }
+      }]
+    }
+  ];
+
+  var LOTTERY_MIN = 1;
+  var LOTTERY_MAX = 81;
+
+  var HOLD_MS = 1000;        // 按住多久算静心完成
+  var HOLD_TAP_MS = 380;     // 短于此时长算轻点；介于两者之间松手算取消（兼容慢速轻点）
+  var BREATH_MS = 3000;      // 三秒呼吸引导总时长
+  var BREATH_HALF = 1500;    // 吸气 / 呼气各 1.5 秒
+  var BREATH_LABEL = '静心三秒，再摇签';
+  var ARC_LEN = 2 * Math.PI * 16; // 小呼吸环周长（r=16）
+  var SHAKE_MS = 1500;            // 摇签晃动时长（之后三根签飞出）
+  var SLIP_READY_MS = 880;        // 三根签落定、可点击的等待
+  var PICK_MOVE_MS = 320;         // 选中后飞到中央
+  var PICK_FLIP_MS = 1080;        // 翻转展开后开始淡出
+  var PICK_DONE_MS = 1520;        // 进入结果页
+
+  /* =========================================================
+     2. 状态
+     ========================================================= */
+  var state = {
+    view: 'input',
+    drawn: [],          // 本次会话已出现过的签 id，仅内存
+    lastThemeId: null,  // 避免连续两次落在同一主题
+    lastTicketId: null, // 上一轮选中的签 id
+    busy: false,        // 摇签 / 选签进行中，防止连点重复触发
+    breathing: false,   // 三秒呼吸引导进行中
+    round: null,        // 本轮三选一：{ theme, tickets[3], lotteryNos[3] }
+    choosing: false,    // 三根签正在展示、等待选择
+    choiceReady: false, // 三根签已落定，可点击
+    picking: false,     // 已选中，正在展开
+    detailOpen: false,  // 签文详解卷轴是否展开
+    lastResult: null
+  };
+
+  /* =========================================================
+     3. 工具函数
+     ========================================================= */
+  function $(id) { return document.getElementById(id); }
+
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  // 闭区间 [min, max] 随机整数，优先 crypto
+  function randInt(min, max) {
+    var range = max - min + 1;
+    if (window.crypto && window.crypto.getRandomValues) {
+      var buf = new Uint32Array(1);
+      var limit = Math.floor(0x100000000 / range) * range;
+      var x;
+      do {
+        window.crypto.getRandomValues(buf);
+        x = buf[0];
+      } while (x >= limit);
+      return min + (x % range);
+    }
+    return min + Math.floor(Math.random() * range);
+  }
+
+  function pick(arr) { return arr[randInt(0, arr.length - 1)]; }
+
+  /* =========================================================
+     4. 抽签逻辑
+     - 先随机抽一个主题桶，再从同一桶取三套不同签文供三选一
+     - 无论选中哪一根，都是完整且自洽的配套签文
+     - 只做一件事：避免连续两次落在同一主题
+     ========================================================= */
+  function pickTheme() {
+    var pool = THEMES;
+    if (state.lastThemeId) {
+      var filtered = THEMES.filter(function (t) { return t.id !== state.lastThemeId; });
+      if (filtered.length) pool = filtered;
+    }
+    return pick(pool);
+  }
+
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = randInt(0, i);
+      var tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  // 同一主题桶内取 3 套不同签文；桶内不足 3 套时有多少取多少
+  function pickTickets(theme) {
+    var pool = theme.tickets.slice();
+    var take = Math.min(3, pool.length);
+
+    // 优先展示本次会话没出现过的签文（桶内多于 3 套时生效）
+    var fresh = theme.tickets.filter(function (t) {
+      return state.drawn.indexOf(t.id) === -1;
+    });
+
+    var chosen;
+    if (fresh.length >= take) {
+      chosen = shuffle(fresh).slice(0, take);
+    } else {
+      // 该桶一轮已抽完：清掉该桶记录，重新开始
+      var bucketIds = theme.tickets.map(function (t) { return t.id; });
+      state.drawn = state.drawn.filter(function (id) {
+        return bucketIds.indexOf(id) === -1;
+      });
+      chosen = shuffle(pool).slice(0, take);
+    }
+
+    chosen.forEach(function (t) {
+      if (state.drawn.indexOf(t.id) === -1) state.drawn.push(t.id);
+    });
+    return chosen;
+  }
+
+  // 取 count 个互不相同的签号（1–81）
+  function pickLotteryNos(count) {
+    var arr = [];
+    var total = LOTTERY_MAX - LOTTERY_MIN + 1;
+    var n = Math.max(0, Math.min(count, total));
+    while (arr.length < n) {
+      var v = randInt(LOTTERY_MIN, LOTTERY_MAX);
+      if (arr.indexOf(v) === -1) arr.push(v);
+    }
+    return arr;
+  }
+
+  function drawRound() {
+    var theme = pickTheme();
+    var tickets = pickTickets(theme);
+    state.lastThemeId = theme.id;
+    return {
+      theme: theme,
+      tickets: tickets,
+      lotteryNos: pickLotteryNos(tickets.length)
+    };
+  }
+
+  /* =========================================================
+     5. 渲染与视图切换
+     ========================================================= */
+  function setView(name) {
+    state.view = name;
+    document.body.classList.remove('is-shaking');
+    if (state.detailOpen) closeDetail(true);
+    closeChoice();
+    if (name === 'input') resetRitual();
+    $('view-input').hidden = name !== 'input';
+    $('view-result').hidden = name !== 'result';
+    window.scrollTo(0, 0);
+    if (name === 'result') $('view-result').focus();
+  }
+
+  function renderResult(result) {
+    var t = result.ticket;
+    $('lotteryNo').textContent = result.lotteryNo;
+    $('ticketTitle').textContent = t.title;
+    $('glyph').textContent = t.glyph;
+    $('mirrorLine').textContent = MIRROR_LINE;
+    $('choiceLine').textContent = CHOICE_LINE;
+    $('omen').textContent = t.omen;
+    $('psTag').textContent = '心理学 · ' + t.ps.concept;
+    $('psBody').textContent = t.ps.body;
+    $('phTag').textContent = '哲学 · ' + t.ph.school + (t.ph.who ? ' · ' + t.ph.who : '');
+    $('phBody').textContent = t.ph.body;
+    $('actBody').textContent = t.act;
+
+    // 详解内容：只填充，不展开；等用户主动点「签文详解」
+    var d = t.detail;
+    $('detailNo').textContent = result.lotteryNo;
+    $('detailTitle').textContent = t.title;
+    $('detailGlyph').textContent = t.glyph;
+    $('detailPsyTag').textContent = '心理机制 · ' + t.ps.concept;
+    $('detailPsy').textContent = d.psy;
+    $('detailPhyTag').textContent = '哲学视角 · ' + t.ph.school + (t.ph.who ? ' · ' + t.ph.who : '');
+    $('detailPhy').textContent = d.phy;
+    var stepsEl = $('detailSteps');
+    stepsEl.innerHTML = '';
+    for (var i = 0; i < d.steps.length; i++) {
+      var li = document.createElement('li');
+      li.textContent = d.steps[i];
+      stepsEl.appendChild(li);
+    }
+    $('detailDisclaimer').textContent = DETAIL_DISCLAIMER;
+  }
+
+  // 签文详解：卷轴展开 / 收起，始终按需打开，不默认全部铺开
+  function openDetail() {
+    if (!state.lastResult || state.detailOpen) return;
+    if (state.view !== 'result') return;
+    var layer = $('detailLayer');
+    state.detailOpen = true;
+    layer.classList.remove('is-closing');
+    layer.hidden = false;
+    layer.classList.add('is-open');
+    document.documentElement.classList.add('is-detail-open');
+    document.body.classList.add('is-detail-open');
+    $('detailPaper').scrollTop = 0;
+    $('btnDetailClose').focus();
+  }
+
+  function closeDetail(immediate) {
+    if (!state.detailOpen) return;
+    state.detailOpen = false;
+    var layer = $('detailLayer');
+    document.documentElement.classList.remove('is-detail-open');
+    document.body.classList.remove('is-detail-open');
+
+    function finish() {
+      layer.hidden = true;
+      layer.classList.remove('is-open', 'is-closing');
+      if (!immediate && state.view === 'result') {
+        try { $('btnDetail').focus(); } catch (e) {}
+      }
+    }
+
+    if (immediate || prefersReducedMotion()) { finish(); return; }
+    layer.classList.add('is-closing');
+    window.setTimeout(finish, 250);
+  }
+
+  function onDetailKeydown(e) {
+    if (!state.detailOpen) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeDetail();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    // 焦点留在卷轴内，键盘操作不乱跑
+    var layer = $('detailLayer');
+    var focusable = layer.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+    if (!focusable.length) return;
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  function buildShareText() {
+    var r = state.lastResult;
+    if (!r) return '';
+    var t = r.ticket;
+    var lines = [
+      '赛博问签 · 第' + r.lotteryNo + '签 · ' + t.title,
+      MIRROR_LINE,
+      CHOICE_LINE,
+      t.glyph,
+      t.omen,
+      '',
+      '【心理学 · ' + t.ps.concept + '】' + t.ps.body,
+      '【哲学 · ' + t.ph.school + (t.ph.who ? ' · ' + t.ph.who : '') + '】' + t.ph.body,
+      '【今日一小步】' + t.act,
+      '',
+      '—— 课程创意项目，仅供娱乐与自我觉察，不构成决策或迷信依据。'
+    ];
+    return lines.join('\n');
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text)
+        .then(function () { return true; })
+        .catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  /* =========================================================
+     6. 保存签卡：原生 Canvas 绘制，不依赖外部库，离线/file:// 也能用
+     ========================================================= */
+  var CARD_W = 760;
+  var CARD_FONTS = '"Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif';
+
+  function cardFont(size, weight) {
+    return (weight || 400) + ' ' + size + 'px ' + CARD_FONTS;
+  }
+
+  function splitChars(text) {
+    return Array.from ? Array.from(String(text)) : String(text).split('');
+  }
+
+  // 中文按字折行，避头标点跟上一行
+  function wrapCardLines(ctx, text, maxWidth) {
+    var chars = splitChars(text || '');
+    var lines = [];
+    var line = '';
+    var noHead = '，。、；：？！）》」』”’…,.!?;:)';
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
+      if (ch === '\n') { if (line) lines.push(line); line = ''; continue; }
+      var test = line + ch;
+      if (line && ctx.measureText(test).width > maxWidth) {
+        if (noHead.indexOf(ch) !== -1) { lines.push(test); line = ''; }
+        else { lines.push(line); line = ch; }
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function drawSpacedText(ctx, text, cx, baseline, spacing) {
+    var chars = splitChars(text || '');
+    var widths = [];
+    var total = 0;
+    chars.forEach(function (ch) {
+      var w = ctx.measureText(ch).width;
+      widths.push(w);
+      total += w;
+    });
+    total += spacing * Math.max(0, chars.length - 1);
+    var x = cx - total / 2;
+    ctx.textAlign = 'left';
+    chars.forEach(function (ch, i) {
+      ctx.fillText(ch, x, baseline);
+      x += widths[i] + spacing;
+    });
+  }
+
+  function cardRoundRect(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function drawCardDivider(ctx, cy, cx) {
+    ctx.save();
+    ctx.lineWidth = 1.2;
+    [1, -1].forEach(function (dir) {
+      var g = ctx.createLinearGradient(cx + dir * 12, 0, cx + dir * 150, 0);
+      g.addColorStop(0, 'rgba(176, 138, 75, .58)');
+      g.addColorStop(1, 'rgba(176, 138, 75, 0)');
+      ctx.strokeStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(cx + dir * 12, cy);
+      ctx.lineTo(cx + dir * 150, cy);
+      ctx.stroke();
+    });
+    ctx.fillStyle = '#FAF5E7';
+    ctx.strokeStyle = '#B08A4B';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 6);
+    ctx.lineTo(cx + 6, cy);
+    ctx.lineTo(cx, cy + 6);
+    ctx.lineTo(cx - 6, cy);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#B08A4B';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 1.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawCardStamp(ctx, cx, cy, half) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-5 * Math.PI / 180);
+    var g = ctx.createLinearGradient(-half, -half, half, half);
+    g.addColorStop(0, '#B24132');
+    g.addColorStop(1, '#8C2D21');
+    ctx.fillStyle = g;
+    cardRoundRect(ctx, -half, -half, half * 2, half * 2, 4);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(251, 243, 226, .58)';
+    ctx.lineWidth = 1.5;
+    cardRoundRect(ctx, -half + 4.5, -half + 4.5, half * 2 - 9, half * 2 - 9, 2);
+    ctx.stroke();
+    ctx.fillStyle = '#FBF3E2';
+    ctx.font = cardFont(Math.round(half * 0.54), 600);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    var chars = ['赛', '博', '问', '签'];
+    var off = half * 0.43;
+    [[-off, -off], [off, -off], [-off, off], [off, off]].forEach(function (p, i) {
+      ctx.fillText(chars[i], p[0], p[1]);
+    });
+    ctx.restore();
+  }
+
+  // 画一遍并返回总高度；totalH 为 0 时只做静默测量（不画底色）
+  function paintCard(ctx, data, totalH) {
+    var t = data.ticket;
+    var W = CARD_W;
+    var CX = W / 2;
+    var PAD = 66;
+    var INK = '#26221C';
+    var MUTED = '#6F6352';
+    var GOLD = '#B08A4B';
+    var GOLD_DEEP = '#86642C';
+    var CINNABAR = '#A33A2C';
+    var TEAL = '#4E6E6A';
+
+    ctx.textBaseline = 'alphabetic';
+
+    if (totalH) {
+      // 宣纸底渐变
+      var bg = ctx.createLinearGradient(0, 0, 0, totalH);
+      bg.addColorStop(0, '#FDFAF1');
+      bg.addColorStop(.55, '#FAF5E7');
+      bg.addColorStop(1, '#F4ECDA');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, totalH);
+
+      // 角落暖光
+      var glow1 = ctx.createRadialGradient(70, 40, 0, 70, 40, 430);
+      glow1.addColorStop(0, 'rgba(226, 198, 146, .30)');
+      glow1.addColorStop(1, 'rgba(226, 198, 146, 0)');
+      ctx.fillStyle = glow1;
+      ctx.fillRect(0, 0, W, totalH);
+
+      var glow2 = ctx.createRadialGradient(W - 60, totalH - 60, 0, W - 60, totalH - 60, 440);
+      glow2.addColorStop(0, 'rgba(214, 186, 134, .26)');
+      glow2.addColorStop(1, 'rgba(214, 186, 134, 0)');
+      ctx.fillStyle = glow2;
+      ctx.fillRect(0, 0, W, totalH);
+
+      // 纸纹（固定种子，每次导出纹理一致）
+      var seed = 20261218;
+      var rnd = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      for (var i = 0; i < 420; i++) {
+        var gx = rnd() * W;
+        var gy = rnd() * totalH;
+        var gw = 4 + rnd() * 30;
+        ctx.fillStyle = rnd() > .5 ? 'rgba(122, 96, 52, .045)' : 'rgba(255, 252, 242, .38)';
+        ctx.fillRect(gx, gy, gw, 1);
+      }
+
+      // 淡水印罗盘
+      ctx.save();
+      ctx.strokeStyle = 'rgba(176, 138, 75, .11)';
+      ctx.lineWidth = 1.2;
+      [252, 214, 166, 108].forEach(function (rad, idx) {
+        ctx.setLineDash(idx === 1 ? [2, 8] : []);
+        ctx.beginPath();
+        ctx.arc(CX, 344, rad, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(CX, 344 - 252);
+      ctx.lineTo(CX, 344 + 252);
+      ctx.moveTo(CX - 252, 344);
+      ctx.lineTo(CX + 252, 344);
+      ctx.stroke();
+      ctx.restore();
+
+      // 双线外框
+      ctx.strokeStyle = 'rgba(176, 138, 75, .55)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(22, 22, W - 44, totalH - 44);
+      ctx.strokeStyle = 'rgba(176, 138, 75, .28)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(30, 30, W - 60, totalH - 60);
+    }
+
+    // 星图
+    var y = 64;
+    var starPts = [[18, 26], [52, 14], [86, 24], [124, 8], [158, 22], [196, 12], [242, 24]];
+    ctx.save();
+    ctx.strokeStyle = 'rgba(176, 138, 75, .55)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    starPts.forEach(function (p, idx) {
+      var px = CX + (p[0] - 130) * 1.3;
+      var py = y + p[1] * 1.15;
+      if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+    starPts.forEach(function (p, idx) {
+      var px = CX + (p[0] - 130) * 1.3;
+      var py = y + p[1] * 1.15;
+      ctx.beginPath();
+      ctx.fillStyle = idx === 3 ? CINNABAR : GOLD;
+      ctx.arc(px, py, idx === 2 || idx === 4 ? 2.6 : 2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+    y += 56 + 30;
+
+    // 第 N 签
+    ctx.font = cardFont(19, 400);
+    var wDi = ctx.measureText('第').width;
+    var wQian = ctx.measureText('签').width;
+    ctx.font = cardFont(34, 600);
+    var wNo = ctx.measureText(String(data.lotteryNo)).width;
+    var gap = 12;
+    var totalNo = wDi + gap + wNo + gap + wQian;
+    var noLeft = CX - totalNo / 2;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = GOLD_DEEP;
+    ctx.font = cardFont(19, 400);
+    ctx.fillText('第', noLeft, y + 26);
+    ctx.fillStyle = CINNABAR;
+    ctx.font = cardFont(34, 600);
+    ctx.fillText(String(data.lotteryNo), noLeft + wDi + gap, y + 30);
+    ctx.fillStyle = GOLD_DEEP;
+    ctx.font = cardFont(19, 400);
+    ctx.fillText('签', noLeft + wDi + gap + wNo + gap, y + 26);
+    ctx.strokeStyle = 'rgba(176, 138, 75, .5)';
+    ctx.lineWidth = 1.2;
+    [noLeft - 16, noLeft + totalNo + 16].forEach(function (lx, idx) {
+      ctx.beginPath();
+      ctx.moveTo(lx, y + 21);
+      ctx.lineTo(lx + (idx === 0 ? -46 : 46), y + 21);
+      ctx.stroke();
+    });
+    y += 46 + 14;
+
+    // 签题
+    ctx.fillStyle = INK;
+    ctx.font = cardFont(44, 600);
+    drawSpacedText(ctx, t.title, CX, y + 42, 7);
+    y += 62;
+
+    // 意象符号
+    ctx.fillStyle = GOLD_DEEP;
+    ctx.font = cardFont(23, 400);
+    drawSpacedText(ctx, t.glyph, CX, y + 22, 6);
+    y += 32;
+
+    // 通用引导句（不做任何输入回显）
+    ctx.font = cardFont(17.5, 400);
+    ctx.fillStyle = MUTED;
+    var mirrorLines = wrapCardLines(ctx, MIRROR_LINE, 560);
+    y += 14;
+    mirrorLines.forEach(function (ln) {
+      ctx.textAlign = 'center';
+      ctx.fillText(ln, CX, y + 22);
+      y += 30;
+    });
+
+    // 选中即答案
+    ctx.font = cardFont(16, 400);
+    ctx.fillStyle = GOLD_DEEP;
+    var choiceLines = wrapCardLines(ctx, CHOICE_LINE, 560);
+    y += 8;
+    choiceLines.forEach(function (ln) {
+      ctx.textAlign = 'center';
+      ctx.fillText(ln, CX, y + 20);
+      y += 27;
+    });
+
+    // 分隔线
+    drawCardDivider(ctx, y + 24, CX);
+    y += 24 + 28;
+
+    // 意象句
+    ctx.font = cardFont(23, 600);
+    ctx.fillStyle = INK;
+    var omenLines = wrapCardLines(ctx, t.omen, 560);
+    omenLines.forEach(function (ln) {
+      ctx.textAlign = 'center';
+      ctx.fillText(ln, CX, y + 28);
+      y += 42;
+    });
+    y -= 10;
+
+    drawCardDivider(ctx, y + 16, CX);
+    y += 16 + 26;
+
+    // 三段解读
+    var secX = 84;
+    var textX = secX + 24;
+    var textW = W - PAD + 6 - textX;
+    var sections = [
+      { tag: '心理学 · ' + t.ps.concept, accent: TEAL, body: t.ps.body, boxed: false },
+      { tag: '哲学 · ' + t.ph.school + (t.ph.who ? ' · ' + t.ph.who : ''), accent: GOLD_DEEP, body: t.ph.body, boxed: false },
+      { tag: '今日一小步', accent: CINNABAR, body: t.act, boxed: true }
+    ];
+
+    sections.forEach(function (sec, idx) {
+      var padTop = sec.boxed ? 18 : 0;
+      var padBot = sec.boxed ? 18 : 8;
+
+      ctx.font = cardFont(15.5, 600);
+      var tagLines = wrapCardLines(ctx, sec.tag, textW - 4);
+      var tagLineH = 24;
+      var tagBlock = tagLines.length * tagLineH;
+
+      ctx.font = cardFont(21, 400);
+      var bodyLines = wrapCardLines(ctx, sec.body, textW - 4);
+      var bodyLineH = 36;
+      var bodyBlock = bodyLines.length * bodyLineH;
+
+      var boxTop = y;
+      var boxH = padTop + tagBlock + 6 + bodyBlock + padBot;
+      var boxLeft = 72;
+      var boxRight = W - PAD + 6;
+
+      if (sec.boxed) {
+        ctx.fillStyle = 'rgba(163, 58, 44, .055)';
+        ctx.strokeStyle = 'rgba(163, 58, 44, .16)';
+        ctx.lineWidth = 1;
+        cardRoundRect(ctx, boxLeft, boxTop, boxRight - boxLeft, boxH, 4);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // 左侧竖条
+      ctx.save();
+      ctx.globalAlpha = .75;
+      ctx.strokeStyle = sec.accent;
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(secX, boxTop + 6);
+      ctx.lineTo(secX, boxTop + boxH - 6);
+      ctx.stroke();
+      ctx.restore();
+
+      // 标签
+      ctx.fillStyle = sec.accent;
+      ctx.font = cardFont(15.5, 600);
+      ctx.textAlign = 'left';
+      ctx.save();
+      ctx.translate(textX - 14, boxTop + padTop + 11);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillRect(-3, -3, 6, 6);
+      ctx.restore();
+      var ty = boxTop + padTop + 16;
+      tagLines.forEach(function (ln) {
+        ctx.fillText(ln, textX, ty);
+        ty += tagLineH;
+      });
+
+      // 正文
+      ctx.fillStyle = INK;
+      ctx.font = cardFont(21, 400);
+      var by = boxTop + padTop + tagBlock + 6 + 24;
+      bodyLines.forEach(function (ln) {
+        ctx.fillText(ln, textX, by);
+        by += bodyLineH;
+      });
+
+      y = boxTop + boxH + (idx === sections.length - 1 ? 0 : 26);
+    });
+
+    // 卡脚：虚线 + 说明 + 田字印
+    y += 26;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(176, 138, 75, .45)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath();
+    ctx.moveTo(PAD, y);
+    ctx.lineTo(W - PAD, y);
+    ctx.stroke();
+    ctx.restore();
+    y += 22;
+
+    var footTop = y;
+    ctx.fillStyle = MUTED;
+    ctx.font = cardFont(15, 400);
+    ctx.textAlign = 'left';
+    ctx.fillText('随机签文', PAD, footTop + 26);
+    ctx.fillText('仅供自我对话与觉察', PAD, footTop + 52);
+    drawCardStamp(ctx, W - PAD - 38, footTop + 38, 38);
+    y = footTop + 86;
+
+    // 卡内小免责
+    ctx.font = cardFont(13.5, 400);
+    ctx.fillStyle = MUTED;
+    var disLines = wrapCardLines(ctx, '课程创意项目 · 仅供娱乐与自我觉察 · 不构成决策或迷信依据', W - 2 * PAD - 20);
+    disLines.forEach(function (ln) {
+      ctx.textAlign = 'center';
+      ctx.fillText(ln, CX, y + 16);
+      y += 24;
+    });
+
+    return Math.ceil(Math.max(y + 36, 60));
+  }
+
+  function buildCardCanvas(result) {
+    var data = {
+      ticket: result.ticket,
+      lotteryNo: result.lotteryNo
+    };
+    var dryCtx = document.createElement('canvas').getContext('2d');
+    if (!dryCtx) return null;
+    var H = paintCard(dryCtx, data, 0);
+
+    var scale = 2; // 输出 1520px 宽，手机上看也清晰
+    var canvas = document.createElement('canvas');
+    canvas.width = CARD_W * scale;
+    canvas.height = H * scale;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    ctx.scale(scale, scale);
+    paintCard(ctx, data, H);
+    return canvas;
+  }
+
+  function triggerDownload(url, filename, revokeLater) {
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    if (revokeLater) {
+      window.setTimeout(function () {
+        if (window.URL && window.URL.revokeObjectURL) window.URL.revokeObjectURL(url);
+      }, 4000);
+    }
+  }
+
+  function saveCardPng() {
+    var r = state.lastResult;
+    var btn = $('btnSave');
+    if (!r || btn.disabled) return;
+    var oldText = btn.textContent;
+    btn.disabled = true;
+
+    var finish = function (label) {
+      btn.textContent = label || '已保存';
+      window.setTimeout(function () {
+        btn.textContent = oldText;
+        btn.disabled = false;
+      }, 1600);
+    };
+
+    try {
+      var canvas = buildCardCanvas(r);
+      if (!canvas) { finish('保存失败'); return; }
+      var filename = '赛博问签-第' + r.lotteryNo + '签-' + r.ticket.title + '.png';
+
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          try {
+            if (blob && window.URL && window.URL.createObjectURL) {
+              triggerDownload(window.URL.createObjectURL(blob), filename, true);
+              finish('已保存');
+            } else {
+              triggerDownload(canvas.toDataURL('image/png'), filename, false);
+              finish('已保存');
+            }
+          } catch (e) {
+            btn.textContent = oldText;
+            btn.disabled = false;
+          }
+        }, 'image/png');
+      } else {
+        triggerDownload(canvas.toDataURL('image/png'), filename, false);
+        finish('已保存');
+      }
+    } catch (err) {
+      btn.textContent = oldText;
+      btn.disabled = false;
+      // 极端环境兜底：调起系统打印，用「另存为 PDF / 打印为图片」保留签卡
+      if (window.print) window.print();
+    }
+  }
+
+  /* =========================================================
+     7. 交互绑定：轻点摇签 / 按住静心一秒 / 三秒呼吸引导
+     ========================================================= */
+  var hold = { active: false, start: 0, timer: 0, pointerId: null, fired: false, suppressClick: false };
+  var breathTimer = 0;
+
+  function setHoldProgress(p) {
+    $('btnDraw').style.setProperty('--hold', String(p));
+  }
+
+  function stopHold() {
+    if (hold.timer) { clearInterval(hold.timer); hold.timer = 0; }
+    hold.active = false;
+    hold.fired = false;
+    hold.pointerId = null;
+    $('btnDraw').classList.remove('is-holding');
+    setHoldProgress(0);
+  }
+
+  // 吞掉紧随其后的一次 click（按住完成或中途取消时都会用到）
+  function suppressNextClick() {
+    hold.suppressClick = true;
+    window.setTimeout(function () { hold.suppressClick = false; }, 420);
+  }
+
+  function holdTick() {
+    if (!hold.active) return;
+    var p = Math.min(1, (performance.now() - hold.start) / HOLD_MS);
+    setHoldProgress(p);
+    if (p >= 1) {
+      stopHold();
+      suppressNextClick();
+      handleDraw();
+      return;
+    }
+  }
+
+  function onHoldStart(e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (state.busy || state.breathing || hold.active) return;
+    var btn = $('btnDraw');
+    if (btn.disabled) return;
+
+    hold.suppressClick = false;
+    hold.active = true;
+    hold.fired = false;
+    hold.start = performance.now();
+    hold.pointerId = e.pointerId;
+    btn.classList.add('is-holding');
+    if (btn.setPointerCapture && e.pointerId !== undefined) {
+      try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    setHoldProgress(0.001);
+    hold.timer = setInterval(holdTick, 30);
+  }
+
+  function onHoldEnd() {
+    if (!hold.active) return;
+    var elapsed = performance.now() - hold.start;
+    var fired = hold.fired;
+    stopHold();
+    // 按住不足一秒就松手：算取消，不抽签
+    if (!fired && elapsed >= HOLD_TAP_MS) suppressNextClick();
+  }
+
+  function setBreathArc(p) {
+    $('mbArc').style.strokeDashoffset = String(ARC_LEN * (1 - p));
+  }
+
+  function stopBreathTimer() {
+    if (breathTimer) { clearInterval(breathTimer); breathTimer = 0; }
+  }
+
+  // 回到首页时清掉所有临时仪式状态
+  function resetRitual() {
+    state.breathing = false;
+    state.busy = false;
+    state.round = null;
+    stopHold();
+    stopBreathTimer();
+    hold.suppressClick = false;
+    document.body.classList.remove('is-breathing');
+    $('btnBreathText').textContent = BREATH_LABEL;
+    setBreathArc(0);
+    $('btnDraw').disabled = false;
+    $('btnBreath').disabled = false;
+  }
+
+  function finishBreathGuide() {
+    stopBreathTimer();
+    state.breathing = false;
+    document.body.classList.remove('is-breathing');
+    setBreathArc(0);
+    $('btnBreathText').textContent = '静心完成';
+    $('btnBreath').disabled = false;
+    $('btnDraw').disabled = false;
+    handleDraw();
+  }
+
+  function startBreathGuide() {
+    if (state.busy || state.breathing) return;
+    // 减弱动效偏好：不播呼吸引导，直接抽签出结果
+    if (prefersReducedMotion()) { handleDraw(); return; }
+
+    stopHold();
+    state.breathing = true;
+    $('btnDraw').disabled = true;
+    $('btnBreath').disabled = true;
+    document.body.classList.add('is-breathing');
+    $('btnBreathText').textContent = '吸气…';
+    setBreathArc(0);
+
+    var start = performance.now();
+    var swapped = false;
+    var tick = function () {
+      if (!state.breathing) return;
+      var elapsed = performance.now() - start;
+      var p = Math.min(1, elapsed / BREATH_MS);
+      setBreathArc(p);
+      if (!swapped && elapsed >= BREATH_HALF) {
+        swapped = true;
+        $('btnBreathText').textContent = '呼气…';
+      }
+      if (p >= 1) { finishBreathGuide(); return; }
+    };
+    breathTimer = setInterval(tick, 30);
+  }
+
+  /* ---------- 三签浮现 · 三选一 ---------- */
+  function clearHover() {
+    var slipsEl = $('slips');
+    slipsEl.classList.remove('has-hover');
+    var els = slipsEl.querySelectorAll('.slip');
+    for (var i = 0; i < els.length; i++) els[i].classList.remove('is-hovered');
+  }
+
+  function setHover(slip) {
+    if (!state.choosing || state.picking || !state.choiceReady) return;
+    var slipsEl = $('slips');
+    var els = slipsEl.querySelectorAll('.slip');
+    for (var i = 0; i < els.length; i++) {
+      els[i].classList.toggle('is-hovered', els[i] === slip);
+    }
+    slipsEl.classList.add('has-hover');
+  }
+
+  // 摆出三根背面朝上的签：先播放飞出落定动画（减弱动效时直接出现）
+  function openChoices(round, instant) {
+    state.round = round;
+    state.choosing = true;
+    state.choiceReady = !!instant;
+    state.picking = false;
+
+    var layer = $('chooseLayer');
+    var slipsEl = $('slips');
+    var slipEls = slipsEl.querySelectorAll('.slip');
+
+    // 把三套签文填到三根签的正面（纯文本，仅标题）
+    for (var i = 0; i < slipEls.length; i++) {
+      var slip = slipEls[i];
+      var ticket = round.tickets[i];
+      slip.hidden = !ticket;
+      if (!ticket) continue;
+      slip.querySelector('.slip__title').textContent = ticket.title;
+      slip.classList.remove('is-hovered', 'is-picked', 'is-flipped', 'is-flying');
+      slip.style.removeProperty('--pick-x');
+      slip.style.removeProperty('--pick-y');
+    }
+    slipsEl.classList.remove('has-hover', 'has-picked');
+    layer.classList.remove('is-leaving', 'is-revealing', 'is-open', 'is-ready');
+    layer.hidden = false;
+
+    // 强制重排，保证从隐藏态开始过渡
+    void layer.offsetWidth;
+    layer.classList.add('is-open');
+
+    if (instant) {
+      layer.classList.add('is-ready');
+      return;
+    }
+
+    for (var j = 0; j < slipEls.length; j++) {
+      if (!slipEls[j].hidden) slipEls[j].classList.add('is-flying');
+    }
+    window.setTimeout(function () {
+      for (var k = 0; k < slipEls.length; k++) slipEls[k].classList.remove('is-flying');
+      if (state.choosing && !state.picking) {
+        state.choiceReady = true;
+        layer.classList.add('is-ready');
+      }
+    }, SLIP_READY_MS);
+  }
+
+  function closeChoice() {
+    state.choosing = false;
+    state.choiceReady = false;
+    state.picking = false;
+    state.busy = false;
+    var layer = $('chooseLayer');
+    var slipsEl = $('slips');
+    if (!layer || !slipsEl) return;
+    layer.hidden = true;
+    layer.classList.remove('is-open', 'is-ready', 'is-leaving', 'is-revealing');
+    slipsEl.classList.remove('has-hover', 'has-picked');
+    var els = slipsEl.querySelectorAll('.slip');
+    for (var i = 0; i < els.length; i++) {
+      els[i].classList.remove('is-hovered', 'is-picked', 'is-flipped', 'is-flying');
+      els[i].style.removeProperty('--pick-x');
+      els[i].style.removeProperty('--pick-y');
+    }
+  }
+
+  // 选中一根：飞到中央、翻转展开、其余淡出，随后进入结果页
+  function chooseSlip(idx) {
+    if (!state.choosing || !state.choiceReady || state.picking) return;
+    var round = state.round;
+    if (!round || !round.tickets[idx]) return;
+
+    state.picking = true;
+    state.choosing = false;
+
+    var result = {
+      theme: round.theme,
+      ticket: round.tickets[idx],
+      lotteryNo: round.lotteryNos[idx]
+    };
+    state.lastResult = result;
+    state.lastTicketId = result.ticket.id;
+    renderResult(result);
+
+    // 减弱动效偏好：不播移动与翻转，直接出结果
+    if (prefersReducedMotion()) {
+      setView('result');
+      return;
+    }
+
+    var layer = $('chooseLayer');
+    var slipsEl = $('slips');
+    var slip = slipsEl.querySelectorAll('.slip')[idx];
+
+    // 计算到中央所需的位移（用布局位置，不受当前旋转变换影响）
+    var dx = slipsEl.clientWidth / 2 - (slip.offsetLeft + slip.offsetWidth / 2);
+    slip.style.setProperty('--pick-x', dx.toFixed(1) + 'px');
+    slip.style.setProperty('--pick-y', '-4px');
+
+    clearHover();
+    slipsEl.classList.add('has-picked');
+    slip.classList.add('is-picked');
+    layer.classList.add('is-revealing');
+
+    window.setTimeout(function () {
+      slip.classList.add('is-flipped');
+    }, PICK_MOVE_MS);
+
+    window.setTimeout(function () {
+      layer.classList.add('is-leaving');
+    }, PICK_FLIP_MS);
+
+    window.setTimeout(function () {
+      setView('result');
+    }, PICK_DONE_MS);
+  }
+
+  function bindSlips() {
+    var slipsEl = $('slips');
+    var els = slipsEl.querySelectorAll('.slip');
+    for (var i = 0; i < els.length; i++) {
+      (function (slip, idx) {
+        slip.addEventListener('pointerenter', function (e) {
+          if (e.pointerType === 'mouse') setHover(slip);
+        });
+        slip.addEventListener('pointerleave', function (e) {
+          if (e.pointerType === 'mouse') clearHover();
+        });
+        // 触屏：按下即泛起暗金光，松手选中
+        slip.addEventListener('pointerdown', function () { setHover(slip); });
+        slip.addEventListener('pointercancel', clearHover);
+        slip.addEventListener('blur', clearHover);
+        slip.addEventListener('focus', function () {
+          try {
+            if (slip.matches(':focus-visible')) setHover(slip);
+          } catch (err) {}
+        });
+        slip.addEventListener('click', function () { chooseSlip(idx); });
+      })(els[i], i);
+    }
+  }
+
+  function handleDraw() {
+    if (state.busy || state.breathing || state.choosing) return;
+    if (state.view !== 'input') return;
+
+    // 先取好同一主题桶里的三套签文，再进入三选一
+    var round = drawRound();
+    state.busy = true;
+    $('btnDraw').disabled = true;
+    $('btnBreath').disabled = true;
+
+    // 减弱动效偏好：不播摇签与飞出动画，直接摆出三根签
+    if (prefersReducedMotion()) {
+      openChoices(round, true);
+      return;
+    }
+
+    document.body.classList.add('is-shaking');
+    window.setTimeout(function () {
+      document.body.classList.remove('is-shaking');
+      openChoices(round, false);
+    }, SHAKE_MS);
+  }
+
+  bindSlips();
+
+  var btnDrawEl = $('btnDraw');
+  btnDrawEl.addEventListener('pointerdown', onHoldStart);
+  btnDrawEl.addEventListener('pointerup', onHoldEnd);
+  btnDrawEl.addEventListener('pointercancel', onHoldEnd);
+  btnDrawEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  btnDrawEl.addEventListener('click', function () {
+    if (hold.suppressClick) { hold.suppressClick = false; return; }
+    handleDraw();
+  });
+
+  $('btnBreath').addEventListener('click', startBreathGuide);
+
+  $('btnAgain').addEventListener('click', function () {
+    setView('input');
+  });
+
+  $('btnDetail').addEventListener('click', openDetail);
+  $('btnDetailClose').addEventListener('click', function () { closeDetail(); });
+  $('btnDetailCloseBottom').addEventListener('click', function () { closeDetail(); });
+  $('detailLayer').addEventListener('click', function (e) {
+    if (e.target && e.target.getAttribute && e.target.getAttribute('data-close-detail') !== null) closeDetail();
+  });
+  document.addEventListener('keydown', onDetailKeydown);
+
+  $('btnSave').addEventListener('click', saveCardPng);
+
+  $('btnCopy').addEventListener('click', function () {
+    var btn = $('btnCopy');
+    copyText(buildShareText()).then(function (ok) {
+      btn.textContent = ok ? '已复制' : '复制失败';
+      btn.disabled = true;
+      setTimeout(function () {
+        btn.textContent = '复制简版签文';
+        btn.disabled = false;
+      }, 1500);
+    });
+  });
+
+  /* 初始化 */
+  setView('input');
+})();
+</script>
+
+</body>
+</html>
